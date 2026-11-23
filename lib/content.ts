@@ -230,15 +230,7 @@ export const research = {
   keywords: ["Serious games", "Learning Psychology"],
   title: "Developing a Serious Game for Enhancing Student Problem-Solving: A Three-Layers Effectiveness Model",
   summary:
-    "We built a serious game grounded in psychology. [ONE OR TWO LINES: WHAT IT DOES, WHO IT IS FOR, WHAT YOU FOUND]",
-  // Where "View Case Study" goes (case study or the paper); the button waits until this is set
-  paperUrl: null as string | null,
-  // Shown under the summary by "View citation"
-  citation: "[FULL CITATION, E.G. APA: AUTHORS (2025). TITLE. ENTERTAINMENT COMPUTING, VOLUME, PAGES. DOI]",
-  about: [
-    "[PARAGRAPH 1: WHAT YOUR RESEARCH IS ABOUT: THE QUESTION BEHIND IT, AND WHY IT MATTERS FOR PEOPLE WHO LEARN OR PLAY WITH TECHNOLOGY.]",
-    "[PARAGRAPH 2: HOW YOU WORK ON IT AND WHAT YOU FOUND: THE METHODS, WHAT THE STUDY SHOWED, AND WHAT YOU WANT TO EXPLORE NEXT.]",
-  ],
+    "A narrative Unity game, built on transformative learning theory, that coaches students through everyday problems. Tested with 20 undergraduates, it scored 74.75 on the System Usability Scale (Excellent).",
 };
 
 // Footer links: LinkedIn, email and GitHub. An icon without a link shows but doesn't go anywhere yet.

@@ -235,3 +235,134 @@
 .cs .grid-list li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--cs-line); font-size: 15.5px; color: var(--cs-muted); }
 .cs .grid-list b { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .cs .grid-fig { grid-template-columns: 1fr; } }
+
+/* ---------- Serious game research case study (rg-) ---------- */
+.cs .rg-hero img { border-radius: 12px; }
+.cs .rg-qs4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cs .rg-qs4 h3 { font-size: 19px; }
+
+/* three phases */
+.cs .rg-phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+.cs .rg-phases li { position: relative; background: var(--cs-slot); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cs .rg-phases li + li::before { content: ""; position: absolute; left: -16px; top: 34px; width: 16px; height: 2px; background: var(--cs-rose); }
+.cs .rg-ph { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--cs-rose); padding: 4px 11px; border-radius: 999px; }
+.cs .rg-phases h3 { font-family: var(--cs-display); font-size: 22px; }
+.cs .rg-phases p { font-size: 15.5px; line-height: 1.55; }
+.cs .rg-who { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--cs-line); display: flex; gap: 12px; align-items: baseline; }
+.cs .rg-who b { font-family: var(--cs-display); font-size: 40px; line-height: 1; color: var(--cs-rose); }
+.cs .rg-who span { font-size: 14px; color: var(--cs-muted); line-height: 1.4; }
+
+/* 15 solutions */
+.cs .rg-sol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cs .rg-sol li { display: flex; gap: 10px; align-items: baseline; padding: 12px 14px; border-radius: 12px; background: var(--cs-slot); font-size: 15px; line-height: 1.4; min-width: 0; }
+.cs .rg-sol li span { font-size: 12px; font-weight: 700; color: var(--cs-muted); }
+.cs .rg-sol li.lit { background: rgb(181 101 118 / 0.12); }
+.cs .rg-sol li.lit span { color: var(--cs-rose); }
+.cs .rg-key { display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: rgb(181 101 118 / 0.25); vertical-align: -1px; margin-right: 6px; }
+
+/* ten stages */
+.cs .rg-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.cs .rg-stages li { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: var(--cs-slot); color: var(--cs-muted); font-size: 14.5px; line-height: 1.35; min-width: 0; }
+.cs .rg-stages li span { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #fff; color: var(--cs-muted); }
+.cs .rg-stages li.in { background: rgb(181 101 118 / 0.12); color: var(--cs-ink); font-weight: 700; }
+.cs .rg-stages li.in span { background: var(--cs-rose); color: #fff; }
+
+/* the game */
+.cs .rg-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.cs .rg-split .fig { margin: 0; }
+.cs .rg-chars { display: flex; flex-direction: column; gap: 22px; }
+.cs .rg-chars > div { display: flex; flex-direction: column; gap: 6px; }
+.cs .rg-chars h3 { font-family: var(--cs-display); font-size: 26px; }
+.cs .rg-seasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.cs .rg-season { border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; border-top: 4px solid; }
+.cs .rg-season.winter { background: #eef2f7; border-color: #7f97b8; }
+.cs .rg-season.spring { background: #eff5ee; border-color: #7aa57a; }
+.cs .rg-season.summer { background: #fbf1ea; border-color: #d99a6c; }
+.cs .rg-season-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.cs .rg-season-top h3 { font-family: var(--cs-display); font-size: 26px; }
+.cs .rg-season-top span { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-muted); }
+.cs .rg-phase-chip { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--cs-ink); }
+.cs .rg-season p { font-size: 15px; line-height: 1.5; }
+.cs .rg-season ul { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid rgb(20 22 26 / 0.08); display: flex; flex-direction: column; gap: 6px; }
+.cs .rg-season li { font-size: 14.5px; font-weight: 700; color: var(--cs-ink); }
+.cs .rg-season li::before { content: "→ "; color: var(--cs-rose); }
+
+/* SUS chart */
+.cs .rg-fig { margin: 22px 0 0; }
+.cs .rg-fig figcaption { font-size: 13px; color: var(--cs-muted); text-align: center; margin-top: 8px; }
+.cs .rg-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.cs .rg-chart .rg-band-0 { fill: rgb(181 101 118 / 0.14); }
+.cs .rg-chart .rg-band-1 { fill: rgb(181 101 118 / 0.08); }
+.cs .rg-chart .rg-band-2 { fill: rgb(20 22 26 / 0.03); }
+.cs .rg-chart .rg-band-label { font-size: 12px; font-weight: 700; fill: var(--cs-rose); letter-spacing: 0.04em; }
+.cs .rg-chart .rg-grid { stroke: var(--cs-line); stroke-width: 1; }
+.cs .rg-chart .rg-axis { font-size: 12px; fill: var(--cs-muted); }
+.cs .rg-chart .rg-bar { fill: #c9ccd4; }
+.cs .rg-chart .rg-bar.on { fill: var(--cs-rose); }
+.cs .rg-chart .rg-mean { stroke: var(--cs-ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.cs .rg-chart .rg-mean-label { font-size: 13px; font-weight: 700; fill: var(--cs-ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+
+/* GEQ chart */
+.cs .rg-geq { margin-top: 26px; display: flex; flex-direction: column; gap: 4px; }
+.cs .rg-geq-scale, .cs .rg-geq-track { position: relative; }
+.cs .rg-geq-scale { margin-left: 150px; margin-right: 210px; height: 22px; }
+.cs .rg-geq-scale span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--cs-muted); white-space: nowrap; }
+.cs .rg-geq-scale span:first-child { transform: none; }
+.cs .rg-geq-scale span:last-child { transform: translateX(-100%); }
+.cs .rg-geq-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 210px; align-items: center; min-height: 46px; border-top: 1px solid var(--cs-line); }
+.cs .rg-geq-row b { font-size: 15.5px; }
+.cs .rg-geq-track { height: 8px; border-radius: 4px; background: var(--cs-slot); }
+.cs .rg-geq-mid { position: absolute; top: -10px; bottom: -10px; width: 2px; margin-left: -1px; background: var(--cs-ink); opacity: 0.35; }
+.cs .rg-geq-fill { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.cs .rg-geq-fill.up { background: rgb(181 101 118 / 0.45); }
+.cs .rg-geq-fill.down { background: rgb(101 110 137 / 0.35); }
+.cs .rg-geq-dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
+.cs .rg-geq-dot.up { background: var(--cs-rose); }
+.cs .rg-geq-dot.even { background: var(--cs-ink); }
+.cs .rg-geq-dot.down { background: var(--cs-muted); }
+.cs .rg-geq-dot i { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 12px; font-weight: 700; color: var(--cs-ink); white-space: nowrap; }
+.cs .rg-geq-v { padding-left: 18px; font-size: 13.5px; font-weight: 700; }
+.cs .rg-geq-v.up { color: var(--cs-rose); }
+.cs .rg-geq-v.even { color: var(--cs-ink); }
+.cs .rg-geq-v.down { color: var(--cs-muted); }
+.cs .rg-stats2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--cs-line); }
+.cs .rg-stats2 .l b { color: var(--cs-ink); }
+
+/* three layers */
+.cs .rg-model { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: center; }
+.cs .rg-layers { width: 100%; height: auto; display: block; }
+.cs .rg-layers .l3 { fill: #f3dfe2; }
+.cs .rg-layers .l2 { fill: #d9a3ad; }
+.cs .rg-layers .l1 { fill: var(--cs-rose); }
+.cs .rg-layers .t { font-family: var(--cs-display); font-weight: 700; font-size: 22px; fill: var(--cs-ink); }
+.cs .rg-layers .s { font-size: 13px; fill: var(--cs-ink); opacity: 0.7; }
+.cs .rg-layers .w { fill: #fff; opacity: 1; }
+.cs .rg-model-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.cs .rg-model-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; }
+.cs .rg-model-list h3 { margin-bottom: 4px; }
+.cs .rg-dot { width: 16px; height: 16px; border-radius: 50%; margin-top: 5px; }
+.cs .rg-dot.l1 { background: var(--cs-rose); }
+.cs .rg-dot.l2 { background: #d9a3ad; }
+.cs .rg-dot.l3 { background: #f3dfe2; box-shadow: inset 0 0 0 1px rgb(181 101 118 / 0.4); }
+.cs .rg-end-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .cs .rg-qs4, .cs .rg-sol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs .rg-phases, .cs .rg-seasons, .cs .rg-split, .cs .rg-model { grid-template-columns: 1fr; }
+  .cs .rg-phases li + li::before { display: none; }
+  .cs .rg-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs .rg-model .rg-layers { max-width: 320px; margin-inline: auto; }
+  .cs .rg-geq-scale { margin-left: 0; margin-right: 0; }
+  .cs .rg-geq-row { grid-template-columns: 1fr; gap: 10px; padding: 14px 0 18px; }
+  .cs .rg-geq-track { margin-top: 18px; }
+  .cs .rg-geq-v { padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .cs .rg-qs4, .cs .rg-sol, .cs .rg-stats2 { grid-template-columns: 1fr; }
+}
+/* on phones the 20-bar chart keeps a readable size and scrolls sideways */
+@media (max-width: 640px) {
+  .cs .rg-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cs .rg-fig .rg-chart { min-width: 620px; }
+  .cs .rg-fig figcaption { position: sticky; left: 0; text-align: left; }
+}

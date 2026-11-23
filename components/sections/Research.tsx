@@ -2,6 +2,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 import { SectionTitle } from "@/components/BarList";
 import { asset } from "@/lib/asset";
 import { research } from "@/lib/content";
+import { OpenCaseStudy } from "@/components/case-study/OpenCaseStudy";
 
 /*
  * Research: a publication card on the left (a plain white sheet, clipped, with the journal
@@ -98,17 +99,10 @@ function PublicationCard() {
             View publication
             {arrow}
           </a>
-          {research.paperUrl ? (
-            <a href={research.paperUrl} target="_blank" rel="noreferrer" className={buttonClass}>
-              View Case Study
-              {arrow}
-            </a>
-          ) : (
-            <span role="link" aria-disabled="true" title="Link coming soon" className={buttonClass}>
-              View Case Study
-              {arrow}
-            </span>
-          )}
+          <OpenCaseStudy id="research-game" className={buttonClass}>
+            View Case Study
+            {arrow}
+          </OpenCaseStudy>
         </div>
       </article>
       <Paperclip part="front" />
