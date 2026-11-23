@@ -1,6 +1,5 @@
 import { IconArrowRight } from "@tabler/icons-react";
 import { SectionTitle } from "@/components/BarList";
-import { ViewCitation } from "@/components/ViewCitation";
 import { asset } from "@/lib/asset";
 import { research } from "@/lib/content";
 
@@ -93,8 +92,12 @@ function PublicationCard() {
         <h3 className="mt-4 font-display text-[24px] font-bold leading-[1.15]">{research.title}</h3>
 
         <p className="mt-3 text-[16px] font-medium leading-[1.6] text-ink/85">{research.summary}</p>
-        {/* "View publication" (shows the citation) on the left, "View Case Study" beside it */}
-        <ViewCitation citation={research.citation} buttonClass={buttonClass}>
+        {/* "View publication" opens the paper on ScienceDirect; "View Case Study" beside it */}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a href={research.publicationUrl} target="_blank" rel="noreferrer" className={buttonClass}>
+            View publication
+            {arrow}
+          </a>
           {research.paperUrl ? (
             <a href={research.paperUrl} target="_blank" rel="noreferrer" className={buttonClass}>
               View Case Study
@@ -106,7 +109,7 @@ function PublicationCard() {
               {arrow}
             </span>
           )}
-        </ViewCitation>
+        </div>
       </article>
       <Paperclip part="front" />
     </div>

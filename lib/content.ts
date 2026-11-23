@@ -223,6 +223,7 @@ export const moreProjects: Project[] = [
 // Research section: the publication card on the left, two paragraphs on the right.
 // Fields in [BRACKETS] still need your text.
 export const research = {
+  publicationUrl: "https://www.sciencedirect.com/science/article/pii/S1875952125001521",
   journal: "Entertainment Computing",
   year: "2025",
   publisher: "Elsevier",
