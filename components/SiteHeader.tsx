@@ -186,11 +186,13 @@ export function SiteHeader() {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-4 z-40 flex justify-center md:absolute md:bottom-auto md:top-[24px]"
+        // the strip spans the whole width to centre the pills: let clicks through it, so it never
+        // covers the logo or Download CV; the pills themselves stay clickable
+        className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center md:absolute md:bottom-auto md:top-[24px]"
       >
         <ul
           onPointerLeave={() => setHovered(null)}
-          className="flex w-[356px] items-center gap-1.5 rounded-full bg-page/90 p-1 md:gap-2 md:bg-transparent md:p-0"
+          className="pointer-events-auto flex w-[356px] items-center gap-1.5 rounded-full bg-page/90 p-1 md:gap-2 md:bg-transparent md:p-0"
         >
           {ITEMS.map((item) => {
             const isActive = item.id === active;
