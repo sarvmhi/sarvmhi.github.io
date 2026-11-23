@@ -1,21 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-/** Underlined text link under the summary; shows the full citation below it. */
-export function ViewCitation({ citation }: { citation: string }) {
+/**
+ * A "View publication" pill that shows the full citation under the buttons. Other buttons
+ * (children) sit in the same row, to its right.
+ */
+export function ViewCitation({
+  citation,
+  buttonClass,
+  children,
+}: {
+  citation: string;
+  buttonClass: string;
+  children?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="mt-2">
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className="text-[14px] font-bold text-rose underline decoration-1 underline-offset-[3px] hover:decoration-2"
-      >
-        {open ? "Hide publication" : "View publication"}
-      </button>
-      {open && <p className="mt-2 select-text text-[14px] font-medium leading-[1.55] text-ink/75">{citation}</p>}
+    <div className="mt-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={buttonClass}>
+          {open ? "Hide publication" : "View publication"}
+        </button>
+        {children}
+      </div>
+      {open && <p className="mt-4 select-text text-[14px] font-medium leading-[1.55] text-ink/75">{citation}</p>}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowRight } from "@tabler/icons-react";
 import { SectionTitle } from "@/components/BarList";
 import { ViewCitation } from "@/components/ViewCitation";
 import { asset } from "@/lib/asset";
@@ -54,22 +54,31 @@ function JournalCover() {
       {/* rose block peeking out behind the cover */}
       <span aria-hidden className="absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-[3px] bg-[#8f625b]" />
       <div className="relative flex h-[227px] flex-col justify-between rounded-[3px] bg-[#C2948C] px-[18px] pb-[18px] pt-[22px]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-white/85">
-          Journal · {research.year}
-        </p>
-        <p className="font-display text-[24px] font-bold leading-[1.1] text-white">{research.journal}</p>
-        <p className="text-[12px] font-medium text-white/85">{research.publisher} · peer-reviewed</p>
+        {/* empty top row keeps the journal name in the middle of the cover */}
+        <span aria-hidden />
+        <p className="font-display text-[24px] font-bold leading-[1.1] text-ink">{research.journal}</p>
+        <div className="text-[12px] font-medium text-ink">
+          <p>{research.publisher} · peer-reviewed</p>
+          <p>{research.year}</p>
+        </div>
       </div>
     </div>
   );
 }
 
 function PublicationCard() {
-  // Same pill as "View Case Study" on the projects
-  const buttonClass =
-    "glass glass-active inline-flex items-center gap-1 p-[14px] text-[14px] font-bold leading-[22px]";
+  // Same pill and hover as "View Case Study" on the projects: the arrow points right and tilts
+  // up to the north-east on hover
+  const buttonClass = "glass group inline-flex items-center gap-1 p-[14px] text-[14px] font-bold leading-[22px]";
+  const arrow = (
+    <IconArrowRight
+      className="size-[22px] p-[2px] transition-transform duration-300 ease-out group-hover:-rotate-45"
+      stroke={1.75}
+      aria-hidden
+    />
+  );
   return (
-    <div className="relative w-full max-w-[560px]">
+    <div className="relative w-full max-w-[680px]">
       <Paperclip part="back" />
       <article className="relative z-10 rounded-[8px] bg-[#ffffff] px-6 pb-14 pt-11 shadow-[0_10px_30px_-12px_rgba(20,22,26,0.28)] sm:px-[34px]">
         <PublishedStamp />
@@ -84,21 +93,20 @@ function PublicationCard() {
         <h3 className="mt-4 font-display text-[24px] font-bold leading-[1.15]">{research.title}</h3>
 
         <p className="mt-3 text-[16px] font-medium leading-[1.6] text-ink/85">{research.summary}</p>
-        <ViewCitation citation={research.citation} />
-
-        <div className="mt-5">
+        {/* "View publication" (shows the citation) on the left, "View Case Study" beside it */}
+        <ViewCitation citation={research.citation} buttonClass={buttonClass}>
           {research.paperUrl ? (
             <a href={research.paperUrl} target="_blank" rel="noreferrer" className={buttonClass}>
               View Case Study
-              <IconArrowUpRight className="size-[22px] p-[2px]" stroke={1.75} aria-hidden />
+              {arrow}
             </a>
           ) : (
             <span role="link" aria-disabled="true" title="Link coming soon" className={buttonClass}>
               View Case Study
-              <IconArrowUpRight className="size-[22px] p-[2px]" stroke={1.75} aria-hidden />
+              {arrow}
             </span>
           )}
-        </div>
+        </ViewCitation>
       </article>
       <Paperclip part="front" />
     </div>
@@ -110,15 +118,8 @@ export function ResearchContent() {
     // Drawn 8% smaller from tablets up; spacing divided by the zoom so it matches other sections
     <div className="pt-10 md:pt-[43px] md:[zoom:0.92] md:[--section-zoom:0.92]">
       <SectionTitle>My research area</SectionTitle>
-      <div className="mt-[76px] md:mt-[79px] grid gap-12 xl:grid-cols-[minmax(0,560px)_minmax(0,500px)] xl:items-center xl:justify-between">
-      <PublicationCard />
-      <div className="max-w-[500px]">
-        {research.about.map((paragraph, i) => (
-          <p key={paragraph} className={`${i ? "mt-4" : ""} text-[16px] font-medium leading-[1.65] text-ink/85 sm:text-[18px]`}>
-            {paragraph}
-          </p>
-        ))}
-      </div>
+      <div className="mt-[76px] md:mt-[79px]">
+        <PublicationCard />
       </div>
     </div>
   );
