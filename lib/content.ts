@@ -163,7 +163,7 @@ export type Project = {
   image: string | null;
   caseStudyUrl: string | null;
   // A case study built into the site: "View Case Study" opens it over the page
-  caseStudy?: "filmnet-tv" | "filmnet-ds" | "filmnet-ios";
+  caseStudy?: "filmnet-tv" | "filmnet-ds" | "filmnet-ios" | "brain-bucks" | "filio";
 };
 
 export const projects: Project[] = [
@@ -199,26 +199,25 @@ export const projects: Project[] = [
   },
 ];
 
-// Second carousel, under the first. DRAFT: the two freelance projects, built from the Experience
-// page text; edit or replace them.
+// Second carousel, under the first: two freelance projects.
 export const moreProjects: Project[] = [
   {
-    title: "Pediatric Booking Platform",
-    field: "Health",
-    tags: ["B2C", "Web"],
-    description:
-      "A booking platform for mothers of children under 5, with vaccine reminders and urgent visits.",
-    image: null,
+    title: "Brain Bucks",
+    field: "Gaming",
+    tags: ["B2C", "Mobile"],
+    description: "An online group quiz game where people connect, duel in real time and compete in seasonal challenges.",
+    image: "/assets/projects/brain-bucks/cover.webp",
     caseStudyUrl: null,
+    caseStudy: "brain-bucks",
   },
   {
-    title: "Eyewear Store with Virtual Try-On",
-    field: "E-commerce",
-    tags: ["B2C", "Web"],
-    description:
-      "An eyewear e-commerce site with AR virtual try-on that moved ~30% of sales from social media to the website.",
-    image: null,
+    title: "Filio",
+    field: "Construction",
+    tags: ["B2B", "Web"],
+    description: "A project management platform that keeps site photos and reports in one place: +36% project visibility, −41% time finding media.",
+    image: "/assets/projects/filio/cover.webp",
     caseStudyUrl: null,
+    caseStudy: "filio",
   },
 ];
 

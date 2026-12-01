@@ -7,10 +7,12 @@ import type { ComponentType } from "react";
 import { FILMNET_DS_SECTIONS, FilmnetDsContent } from "./FilmnetDs";
 import { FILMNET_TV_SECTIONS, FilmnetTvContent } from "./FilmnetTv";
 import { FILMNET_IOS_SECTIONS, FilmnetIosContent } from "./FilmnetIos";
+import { BRAIN_BUCKS_SECTIONS, BrainBucksContent } from "./BrainBucks";
+import { FILIO_SECTIONS, FilioContent } from "./Filio";
 import { RESEARCH_GAME_SECTIONS, ResearchGameContent } from "./ResearchGame";
 import "./case-study.css";
 
-export type CaseStudyId = "filmnet-tv" | "filmnet-ds" | "filmnet-ios" | "research-game";
+export type CaseStudyId = "filmnet-tv" | "filmnet-ds" | "filmnet-ios" | "research-game" | "brain-bucks" | "filio";
 
 const STUDIES: Record<
   CaseStudyId,
@@ -19,6 +21,8 @@ const STUDIES: Record<
   "filmnet-tv": { title: "Filmnet TV", sections: FILMNET_TV_SECTIONS, Content: FilmnetTvContent },
   "filmnet-ds": { title: "Filmnet Design System", sections: FILMNET_DS_SECTIONS, Content: FilmnetDsContent },
   "filmnet-ios": { title: "Filmnet iOS", sections: FILMNET_IOS_SECTIONS, Content: FilmnetIosContent },
+  "brain-bucks": { title: "Brain Bucks", sections: BRAIN_BUCKS_SECTIONS, Content: BrainBucksContent },
+  filio: { title: "Filio", sections: FILIO_SECTIONS, Content: FilioContent },
   "research-game": { title: "Serious game research", sections: RESEARCH_GAME_SECTIONS, Content: ResearchGameContent },
 };
 

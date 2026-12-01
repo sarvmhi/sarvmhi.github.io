@@ -446,3 +446,11 @@
   .cs .ios-phones:has(> :only-child) .ios-phone { width: min(260px, 70vw); }
   .cs .ios-stats { grid-template-columns: 1fr; }
 }
+
+/* ---------- Brain Bucks (bb-) ---------- */
+.cs .bb-row { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 28px; }
+.cs .bb-row img { display: block; height: auto; max-width: 100%; border-radius: 0; filter: drop-shadow(0 24px 30px rgb(20 22 26 / 0.28)); }
+.cs .bb-row > img { width: min(236px, 100%); }
+.cs .bb-stack { display: flex; flex-direction: column; gap: 22px; width: min(236px, 100%); }
+.cs .bb-stack img { width: 100%; }
+.cs .bb-row.duo > img { width: min(300px, 100%); }
