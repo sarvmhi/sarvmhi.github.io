@@ -6,10 +6,11 @@ import { IconX } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 import { FILMNET_DS_SECTIONS, FilmnetDsContent } from "./FilmnetDs";
 import { FILMNET_TV_SECTIONS, FilmnetTvContent } from "./FilmnetTv";
+import { FILMNET_IOS_SECTIONS, FilmnetIosContent } from "./FilmnetIos";
 import { RESEARCH_GAME_SECTIONS, ResearchGameContent } from "./ResearchGame";
 import "./case-study.css";
 
-export type CaseStudyId = "filmnet-tv" | "filmnet-ds" | "research-game";
+export type CaseStudyId = "filmnet-tv" | "filmnet-ds" | "filmnet-ios" | "research-game";
 
 const STUDIES: Record<
   CaseStudyId,
@@ -17,6 +18,7 @@ const STUDIES: Record<
 > = {
   "filmnet-tv": { title: "Filmnet TV", sections: FILMNET_TV_SECTIONS, Content: FilmnetTvContent },
   "filmnet-ds": { title: "Filmnet Design System", sections: FILMNET_DS_SECTIONS, Content: FilmnetDsContent },
+  "filmnet-ios": { title: "Filmnet iOS", sections: FILMNET_IOS_SECTIONS, Content: FilmnetIosContent },
   "research-game": { title: "Serious game research", sections: RESEARCH_GAME_SECTIONS, Content: ResearchGameContent },
 };
 

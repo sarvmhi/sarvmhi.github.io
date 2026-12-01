@@ -366,3 +366,83 @@
   .cs .rg-fig .rg-chart { min-width: 620px; }
   .cs .rg-fig figcaption { position: sticky; left: 0; text-align: left; }
 }
+
+/* ---------- Filmnet iOS case study (ios-) ---------- */
+.cs .ios-hero img { border-radius: 12px; background: #fff; }
+.cs .ios-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cs .ios-fig figcaption { font-size: 13px; color: var(--cs-muted); text-align: center; }
+.cs .ios-phone { position: relative; width: 250px; aspect-ratio: 375 / 760; padding: 9px; border-radius: 44px; background: #111; box-shadow: 0 30px 60px -28px rgb(20 22 26 / 0.5), inset 0 0 0 1.5px #2b2b2e; flex-shrink: 0; min-height: 0; overflow: hidden; }
+.cs .ios-island { position: absolute; z-index: 2; top: 17px; left: 50%; width: 74px; height: 22px; margin-left: -37px; border-radius: 14px; background: #000; pointer-events: none; }
+.cs .ios-screen { width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: #1c1c1c; }
+.cs .ios-screen img { display: block; width: 100%; height: auto; }
+.cs .ios-phone.scroll .ios-screen { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.cs .ios-phone.scroll .ios-screen::-webkit-scrollbar { display: none; }
+.cs .ios-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; margin-top: 8px; }
+.cs .ios-row.flip { grid-template-columns: auto minmax(0, 1fr); }
+.cs .ios-row.flip .ios-phones { order: -1; }
+.cs .ios-phones { display: flex; gap: 22px; justify-content: center; }
+.cs .ios-text { display: flex; flex-direction: column; gap: 8px; }
+.cs .ios-text h3 + p, .cs .ios-text p + h3 { margin-top: 2px; }
+.cs .ios-text p + h3, .cs .ios-text ul + h3 { margin-top: 14px; }
+.cs .ios-list, .cs .ios-steps { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.5; color: var(--cs-muted); }
+.cs .ios-steps li::marker { color: var(--cs-rose); font-weight: 700; }
+.cs .ios-steps b { color: var(--cs-ink); }
+
+.cs .ios-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cs .ios-principles > div { background: var(--cs-slot); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.cs .ios-num { width: 30px; height: 30px; border-radius: 50%; background: var(--cs-rose); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.cs .ios-principles p { font-size: 15px; line-height: 1.5; }
+
+/* glass demos: drawn in CSS on a dark stage, like the app */
+.cs .ios-glass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cs .ios-glass-demo { display: flex; flex-direction: column; gap: 8px; }
+.cs .ios-glass-demo p { font-size: 15px; line-height: 1.5; }
+.cs .ios-glass-stage { height: 200px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; margin-bottom: 8px;
+  background: radial-gradient(120% 90% at 30% 10%, #5a2a36 0%, transparent 60%), radial-gradient(90% 80% at 90% 100%, #2b3a55 0%, transparent 60%), #1c1c1c; }
+.cs .ios-glass-stage.wide { height: 150px; flex-direction: row; }
+.cs .ios-glass-logo { width: 96px; height: 96px; fill: rgb(211 43 78 / 0.45); filter: drop-shadow(4px 3px 0 rgb(255 255 255 / 0.12)) drop-shadow(0 8px 18px rgb(211 43 78 / 0.35)); }
+.cs .ios-glass-input, .cs .ios-glass-btn, .cs .ios-glass-bar, .cs .ios-glass-search {
+  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -1px 0 rgb(255 255 255 / 0.06), 0 8px 20px -10px rgb(0 0 0 / 0.6); }
+.cs .ios-glass-input { width: 100%; height: 42px; border-radius: 14px; background: rgb(255 255 255 / 0.08); display: flex; align-items: center; justify-content: flex-end; padding: 0 14px; color: rgb(255 255 255 / 0.4); font-size: 13px; direction: rtl; }
+.cs .ios-glass-btn { width: 100%; height: 40px; border-radius: 20px; background: rgb(211 43 78 / 0.85); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.cs .ios-glass-bar { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgb(170 170 170 / 0.2); }
+.cs .ios-glass-bar i { width: 34px; height: 30px; border-radius: 999px; background: rgb(255 255 255 / 0.18); }
+.cs .ios-glass-bar i.on { width: 52px; background: rgb(211 43 78 / 0.55); }
+.cs .ios-glass-search { width: 42px; height: 42px; border-radius: 50%; background: rgb(170 170 170 / 0.2); position: relative; }
+.cs .ios-glass-search::after { content: ""; position: absolute; left: 13px; top: 12px; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; }
+.cs .ios-glass-search::before { content: ""; position: absolute; left: 24px; top: 25px; width: 7px; height: 2px; background: #fff; transform: rotate(45deg); transform-origin: left; }
+.cs .ios-glass-bar.big i { width: 48px; height: 40px; }
+.cs .ios-glass-bar.big i.on { width: 72px; }
+.cs .ios-glass-search.big { width: 52px; height: 52px; }
+.cs .ios-glass-search.big::after { left: 17px; top: 16px; width: 14px; height: 14px; }
+.cs .ios-glass-search.big::before { left: 31px; top: 32px; width: 9px; }
+.cs .ios-nav-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.cs .ios-nav-note .ios-glass-stage { margin: 0; }
+
+/* sign-in paths */
+.cs .ios-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+.cs .ios-path { background: var(--cs-slot); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.cs .ios-path-who { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--cs-rose); padding: 4px 11px; border-radius: 999px; }
+.cs .ios-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.cs .ios-path li { position: relative; padding: 9px 0 9px 22px; font-size: 15px; font-weight: 700; }
+.cs .ios-path li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--cs-rose); }
+.cs .ios-path li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 25px; bottom: -14px; width: 1.5px; background: rgb(181 101 118 / 0.4); }
+.cs .ios-path li.end { color: var(--cs-rose); }
+.cs .ios-path li.end::before { background: var(--cs-rose); }
+.cs .ios-path p { font-size: 13.5px; color: var(--cs-muted); line-height: 1.45; margin-top: auto; }
+.cs .ios-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 28px; }
+
+@media (max-width: 860px) {
+  .cs .ios-row, .cs .ios-row.flip, .cs .ios-nav-note { grid-template-columns: 1fr; }
+  .cs .ios-row.flip .ios-phones { order: 0; }
+  .cs .ios-principles, .cs .ios-glass-grid, .cs .ios-paths { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cs .ios-phones { gap: 12px; }
+  .cs .ios-phone { width: min(250px, 44vw); padding: 6px; border-radius: 30px; }
+  .cs .ios-screen { border-radius: 24px; }
+  .cs .ios-island { top: 11px; width: 46px; height: 14px; margin-left: -23px; }
+  .cs .ios-phones:has(> :only-child) .ios-phone { width: min(260px, 70vw); }
+  .cs .ios-stats { grid-template-columns: 1fr; }
+}

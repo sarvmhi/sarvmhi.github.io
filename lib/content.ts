@@ -163,7 +163,7 @@ export type Project = {
   image: string | null;
   caseStudyUrl: string | null;
   // A case study built into the site: "View Case Study" opens it over the page
-  caseStudy?: "filmnet-tv" | "filmnet-ds";
+  caseStudy?: "filmnet-tv" | "filmnet-ds" | "filmnet-ios";
 };
 
 export const projects: Project[] = [
@@ -191,9 +191,11 @@ export const projects: Project[] = [
     title: "Filmnet iOS",
     field: "Media",
     tags: ["B2C", "iOS"],
-    description: "Filmnet's iOS app. [ONE LINE: THE PROBLEM AND WHAT CHANGED]",
-    image: null,
+    description:
+      "A native iPhone redesign on Apple's guidelines and Liquid Glass that lifted the App Store rating from 3.7 to 4.5.",
+    image: "/assets/projects/filmnet-ios/cover.webp",
     caseStudyUrl: null,
+    caseStudy: "filmnet-ios",
   },
 ];
 
