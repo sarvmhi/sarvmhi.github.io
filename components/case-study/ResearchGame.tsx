@@ -110,15 +110,15 @@ function SusChart() {
   const y = (v: number) => top + plotH * (1 - v / 100);
   const step = (W - L - R) / SUS.length;
   const bands = [
-    { from: 85.5, to: 100, name: "Best" },
-    { from: 71.4, to: 85.5, name: "Excellent" },
-    { from: 50.9, to: 71.4, name: "Good" },
+    { from: 85.5, to: 100, name: "Excellent" },
+    { from: 71.4, to: 85.5, name: "Good" },
+    { from: 50.9, to: 71.4, name: "OK" },
   ];
   return (
     <svg className="rg-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="sus-t sus-d">
       <title id="sus-t">System Usability Scale score of each of the 20 students</title>
       <desc id="sus-d">
-        Scores range from 50 to 87.5. The average is 74.75, inside the Excellent band (71.4 to 85.5).
+        Scores range from 50 to 87.5. The average is 74.75, inside the Good band (71.4 to 85.5).
       </desc>
       {bands.map((b, i) => (
         <g key={b.name}>
@@ -467,7 +467,7 @@ export function ResearchGameContent({ onClose }: { onClose: () => void }) {
           <div className="n">74.75</div>
           <p>
             <span className="k">System Usability Scale</span>
-            Average score out of 100, in the <b>Excellent</b> band. 14 of the 20 students scored it above 71.4.
+            Average score out of 100, in the <b>Good</b> band. 14 of the 20 students scored it above 71.4.
           </p>
         </div>
         <figure className="rg-fig">

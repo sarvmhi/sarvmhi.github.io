@@ -71,7 +71,7 @@ function Tasks({ job }: { job: Job }) {
       {/* branch: a 2px line from the bar to a dot, then the heading */}
       <span aria-hidden className="absolute top-[20px] h-[2px] w-[42px] bg-rose" style={{ left: BAR }} />
       <span aria-hidden className="absolute top-[15.67px] size-[10.67px] rounded-full bg-rose" style={{ left: BAR + 42 - 5.33 }} />
-      <h4 className="pl-[47px] pt-[10px] text-[18px] font-bold leading-[22px]">Completed Tasks</h4>
+      <h4 className="pl-[47px] pt-[10px] text-[18px] font-bold leading-[22px]">{job.tasksTitle ?? "Completed Tasks"}</h4>
       <ul className="mt-[39px] flex max-w-[420px] flex-col gap-[22px] text-pretty text-[16px] font-medium leading-normal sm:w-[340px] sm:text-[calc(18px*0.85/var(--section-zoom,1))]">
         {job.tasks.map((task) => (
           <li key={task}>{keepHyphensTogether(task)}</li>

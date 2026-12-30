@@ -102,6 +102,7 @@ export type Job = {
   dates: string;
   logo: { src: string | null; width: number; height: number };
   tasks: string[];
+  tasksTitle?: string; // heading above the tasks; "Completed Tasks" if left out
 };
 
 export const jobs: Record<"namava" | "shabakeh" | "freelance" | "filmnet", Job> = {
@@ -111,8 +112,12 @@ export const jobs: Record<"namava" | "shabakeh" | "freelance" | "filmnet", Job> 
     location: "Hybrid",
     dates: "Nov 2026 - Present",
     logo: { src: "/assets/logos/namava.webp", width: 50, height: 16 },
-    // just started: no completed tasks yet, so the card shows on its own
-    tasks: [],
+    // the job is ongoing, so the list isn't titled "Completed Tasks"
+    tasksTitle: "Current Tasks",
+    tasks: [
+      "Build token-based design systems for Namava’s web, mobile, and TV apps, standardizing color, corner radius, and other UI variables across platforms.",
+      "Design the iOS app’s updated UI in line with Apple’s Human Interface Guidelines.",
+    ],
   },
   shabakeh: {
     role: "UI/UX Designer",
@@ -147,7 +152,7 @@ export const jobs: Record<"namava" | "shabakeh" | "freelance" | "filmnet", Job> 
     logo: { src: "/assets/logos/filmnet.webp", width: 75, height: 17 },
     tasks: [
       "Established a token-based design system across TV and web apps.",
-      "Redesigned TV web browsing flow: −27% rage clicks, +14% load speed.",
+      "Redesigned TV web browsing flow: ~27% decrease in dead clicks and early exits, +14% load speed.",
       "Drove +40% CTR on exclusive content via a VWO A/B test on trailer-preview banners.",
       "Shipped wireframes and hi-fi Figma prototypes to production.",
     ],
@@ -231,7 +236,7 @@ export const research = {
   keywords: ["Serious games", "Learning Psychology"],
   title: "Developing a Serious Game for Enhancing Student Problem-Solving: A Three-Layers Effectiveness Model",
   summary:
-    "A narrative Unity game, built on transformative learning theory, that coaches students through everyday problems. Tested with 20 undergraduates, it scored 74.75 on the System Usability Scale (Excellent).",
+    "A narrative Unity game, built on transformative learning theory, that coaches students through everyday problems. Tested with 20 undergraduates, it scored 74.75 on the System Usability Scale (Good).",
 };
 
 // Footer links: LinkedIn, email and GitHub. An icon without a link shows but doesn't go anywhere yet.
