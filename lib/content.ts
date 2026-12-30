@@ -7,7 +7,7 @@ export const profile = {
   focusArea: "Human-Computer Interaction",
   badge: {
     id: "ID / SRV-01-26",
-    specializations: "Complex Systems",
+    specializations: "Media Design",
     focus: "B2C",
     status: "Open to Work",
     workMode: "Hybrid",
