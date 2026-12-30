@@ -23,7 +23,7 @@ export const profile = {
 export const education = [
   {
     degree: "BSc. Computer Engineering",
-    years: "2019-2024",
+    years: "2019-2025",
     school: "Shahid Beheshti University",
   },
 ];
@@ -38,7 +38,7 @@ export const certificates = {
 
 export const languages = [
   { name: "English", level: "IELTS 7.0" },
-  { name: "French", level: "A2" },
+  { name: "French", level: "A1" },
 ];
 
 export type Tool = { name: string; logo: string | null; size?: number };
@@ -108,7 +108,7 @@ export const jobs: Record<"namava" | "shabakeh" | "freelance" | "filmnet", Job> 
   namava: {
     role: "Product Designer",
     company: "Namava",
-    location: "On Site",
+    location: "Hybrid",
     dates: "Nov 2026 - Present",
     logo: { src: "/assets/logos/namava.webp", width: 50, height: 16 },
     // just started: no completed tasks yet, so the card shows on its own
