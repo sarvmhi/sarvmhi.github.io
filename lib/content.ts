@@ -226,7 +226,7 @@ export const moreProjects: Project[] = [
 export const research = {
   publicationUrl: "https://www.sciencedirect.com/science/article/pii/S1875952125001521",
   journal: "Entertainment Computing",
-  year: "2025",
+  year: "2026",
   publisher: "Elsevier",
   keywords: ["Serious games", "Learning Psychology"],
   title: "Developing a Serious Game for Enhancing Student Problem-Solving: A Three-Layers Effectiveness Model",
