@@ -228,14 +228,15 @@
 .cs .c-level.low { background: rgb(225 29 72 / 0.1); color: #b4173a; }
 @media (max-width: 520px) { .cs .c-row { grid-template-columns: 40px minmax(0, 1fr) auto; } .cs .c-level { grid-column: 2 / -1; } }
 
-/* design system boards: one desktop screen, always the same size */
+/* design system pictures, in pairs that take about half a screen */
 .cs .dots + .cmp-block { margin-top: 44px; }
-.cs .ds-mock { margin-top: 24px; }
-.cs .ds-screen { aspect-ratio: 4 / 3; box-sizing: border-box; border: clamp(6px, 1.2vw, 13px) solid #14161a; border-radius: clamp(12px, 2vw, 20px); background: #fff; overflow: hidden; padding: 1.2%; display: flex; flex-direction: column; box-shadow: 0 30px 60px -28px rgb(20 22 26 / 0.5); }
-.cs .ds-screen img { display: block; width: 100%; height: 0; min-height: 0; flex-shrink: 1; flex-basis: 0; object-fit: contain; }
-.cs .ds-stand { display: block; width: 24%; height: clamp(18px, 4vw, 46px); margin: 0 auto; background: linear-gradient(#aab0bb, #d7dae0); clip-path: polygon(22% 0, 78% 0, 84% 86%, 100% 86%, 100% 100%, 0 100%, 0 86%, 16% 86%); }
-.cs .ds-mock + .hint { margin-top: 14px; }
-.cs .ds-mock + .hint a { color: var(--cs-rose); font-weight: 700; }
+.cs .ds-pair { display: flex; gap: 20px; margin-top: 24px; }
+.cs .ds-pair .fig { box-sizing: content-box; flex: 1 1 0; min-width: 0; margin: 0; }
+.cs .ds-pair a { display: block; }
+.cs .ds-pair a:focus-visible { outline: 2px solid var(--cs-rose); outline-offset: 4px; }
+.cs .ds-pair.stack { flex-direction: column; align-items: center; gap: 16px; }
+.cs .ds-pair.stack .fig { box-sizing: border-box; flex: none; width: min(100%, 660px); }
+@media (max-width: 640px) { .cs .ds-pair { flex-direction: column; } .cs .ds-pair .fig { box-sizing: border-box; flex: none; width: 100%; padding: 10px; } }
 
 /* ---------- Serious game research case study (rg-) ---------- */
 .cs .rg-hero img { border-radius: 12px; }

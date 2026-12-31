@@ -54,34 +54,34 @@ function Fig({ src, alt, w, h, caption }: { src: string; alt: string; w: number;
   );
 }
 
-type BoardImage = { src: string; alt: string; w: number; h: number };
+type BoardImage = { src: string; alt: string; w: number; h: number; caption: string };
 
 /**
- * Text beside a title, then the untouched board in a desktop screen: the same block as the TV case
- * study. Every screen is the same size and always shows the whole board, scaled to fit. Two pictures
- * share a screen in proportion to their heights.
+ * Text beside a title, then two pictures from the design system file, whole and uncut. Side by side
+ * they share the width by their proportions, so both are equally tall; `stack` puts wide ones under
+ * each other. Together a pair takes about half a screen. Clicking a picture opens it full size.
  */
-function Shot({ title, images, children }: { title: string; images: BoardImage[]; children: ReactNode }) {
+function Pair({ title, images, stack, children }: { title: string; images: BoardImage[]; stack?: boolean; children: ReactNode }) {
   return (
     <div className="cmp-block">
       <div className="cmp-text">
         <h3>{title}</h3>
         <ul className="dots">{children}</ul>
       </div>
-      <div className="ds-mock">
-        <div className="ds-screen">
-          {images.map(({ src, alt, w, h }) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={asset(`${IMG}/${src}.webp`)} alt={alt} width={w} height={h} loading="lazy" style={{ flexGrow: h }} />
-          ))}
-        </div>
-        <span className="ds-stand" aria-hidden />
+      <div className={stack ? "ds-pair stack" : "ds-pair"}>
+        {images.map(({ src, alt, w, h, caption }) => {
+          const url = asset(`${IMG}/${src}.webp`);
+          return (
+            <figure className="fig" key={src} style={stack ? undefined : { flexGrow: w / h }}>
+              <a href={url} target="_blank" rel="noreferrer" aria-label={`${caption}: open full size`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={url} alt={alt} width={w} height={h} loading="lazy" />
+              </a>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          );
+        })}
       </div>
-      <p className="hint">
-        <a href={asset(`${IMG}/${images[0].src}.webp`)} target="_blank" rel="noreferrer">
-          Open full size
-        </a>
-      </p>
     </div>
   );
 }
@@ -217,14 +217,17 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
           </>
         }
       >
-        <Shot title="Primary color" images={[{ src: "boards/color-primary", alt: "Primary color board: light and dark solid and transparent tokens, and the full red scale with HEX and RGB values", w: 1960, h: 1120 }]}>
-          <li>For <b>play buttons</b> and key actions.</li>
-          <li>A light and a dark token, each solid and at <b>8%</b>.</li>
-        </Shot>
-        <Shot title="Semantic colors" images={[{ src: "boards/color-semantic", alt: "Semantic colors board: error, success and warn with their scales, HEX and RGB values", w: 1960, h: 1120 }]}>
-          <li>Error, success and warn show <b>system state</b>.</li>
-          <li>Each has its own full scale and transparent tint.</li>
-        </Shot>
+        <Pair
+          title="Primary and semantic"
+          stack
+          images={[
+            { src: "boards/color-primary", alt: "Primary color: light and dark tokens, solid and transparent, and the full red scale with HEX and RGB values", w: 3200, h: 1086, caption: "Primary" },
+            { src: "boards/color-semantic", alt: "Semantic colors: error, success and warn with their scales, HEX and RGB values", w: 3200, h: 1446, caption: "Error, success and warn" },
+          ]}
+        >
+          <li>Primary is for <b>play buttons</b> and key actions.</li>
+          <li>Semantic colors show <b>system state</b>.</li>
+        </Pair>
 
         <h3 className="sub-h">Secondary color</h3>
         <div className="palette">
@@ -312,10 +315,17 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
           </div>
         </div>
         <div style={{ marginTop: 40 }}>
-          <Shot title="Weights and headline scale" images={[{ src: "type-weights", alt: "Dana FaNum in six weights, Regular 400 to Ultra Bold 900", w: 1800, h: 271 }, { src: "type-scale", alt: "Headline scale, H1 to H6, with sizes and weights", w: 1800, h: 1080 }]}>
+          <Pair
+            title="Weights and headline scale"
+            stack
+            images={[
+              { src: "type-weights", alt: "Dana FaNum in six weights, Regular 400 to Ultra Bold 900", w: 1800, h: 271, caption: "Six weights" },
+              { src: "type-scale", alt: "Headline scale, H1 to H6, with sizes and weights", w: 1800, h: 1080, caption: "Headline scale on desktop" },
+            ]}
+          >
             <li>Six weights of <b>Dana FaNum</b>.</li>
             <li>Headlines H1 to H6 on desktop.</li>
-          </Shot>
+          </Pair>
         </div>
       </Card>
 
@@ -335,10 +345,17 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
           </>
         }
       >
-        <Shot title="Audio and video" images={[{ src: "icons-audio", alt: "Audio icons in outline and filled pairs: volume, play, pause, skip and more", w: 1800, h: 754 }, { src: "icons-video", alt: "Video icons in outline and filled pairs", w: 1800, h: 524 }]}>
+        <Pair
+          title="Audio and video"
+          stack
+          images={[
+            { src: "icons-audio", alt: "Audio icons in outline and filled pairs: volume, play, pause, skip and more", w: 1800, h: 754, caption: "Audio" },
+            { src: "icons-video", alt: "Video icons in outline and filled pairs", w: 1800, h: 524, caption: "Video" },
+          ]}
+        >
           <li>Two of the categories in the set.</li>
           <li>Every icon as an <b>outline</b> and <b>filled</b> pair.</li>
-        </Shot>
+        </Pair>
       </Card>
 
       <Flow />
@@ -356,18 +373,26 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
           </>
         }
       >
-        <Shot title="Primary button" images={[{ src: "boards/button-primary", alt: "Desktop primary button: solid and transparent, single and double, in default, hover and disabled, with size specs", w: 1900, h: 2952 }]}>
+        <Pair
+          title="Primary button"
+          images={[
+            { src: "boards/button-primary-states", alt: "Desktop primary button: solid and transparent, single and double, in default, hover and disabled", w: 3160, h: 2690, caption: "States" },
+            { src: "boards/button-primary-specs", alt: "Primary button sizes with radius, height, width and padding", w: 2620, h: 2010, caption: "Sizes" },
+          ]}
+        >
           <li><b>Solid</b> and <b>transparent</b>, single or paired.</li>
-          <li>Default, hover and disabled, with exact sizes below.</li>
-        </Shot>
-        <Shot title="Semantic orange button" images={[{ src: "boards/button-orange", alt: "Desktop semantic orange button: solid and transparent, single and double, with size specs", w: 1900, h: 2004 }]}>
-          <li>Built on the <b>warn</b> color, for system states.</li>
-          <li>Same structure as the primary button.</li>
-        </Shot>
-        <Shot title="Mobile circle button" images={[{ src: "boards/button-circle", alt: "Mobile circle buttons: support, variant and play, default and hover, with specs", w: 1630, h: 1867 }]}>
-          <li><b>Support</b>, <b>variant</b> and <b>play</b>.</li>
-          <li>Each has its own size and padding.</li>
-        </Shot>
+          <li>Default, hover and disabled, with exact sizes.</li>
+        </Pair>
+        <Pair
+          title="Orange and circle buttons"
+          images={[
+            { src: "boards/button-orange", alt: "Desktop semantic orange button: solid and transparent, single and double, with sizes", w: 3160, h: 2934, caption: "Semantic orange, desktop" },
+            { src: "boards/button-circle", alt: "Mobile circle buttons: support, variant and play, default and hover, with sizes", w: 2620, h: 2590, caption: "Circle, mobile" },
+          ]}
+        >
+          <li>Orange is built on the <b>warn</b> color, for system states.</li>
+          <li>Circle buttons cover <b>support</b>, <b>variant</b> and <b>play</b>.</li>
+        </Pair>
       </Card>
 
       <Flow />
@@ -380,14 +405,25 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
         title={<>Forms that <A>explain themselves</A></>}
         intro="Inputs and drop-downs share the same width, height and radius, and every state is drawn: empty, filled, hover, focus, error and disabled."
       >
-        <Shot title="Simple input" images={[{ src: "boards/input", alt: "Simple input: empty, password, filled and error, in default, hover, focus and disabled, with specs", w: 2234, h: 2704 }]}>
-          <li>Empty, password, filled and <b>error</b> states.</li>
-          <li>Title, prefix and helper text can be switched on.</li>
-        </Shot>
-        <Shot title="Drop-down" images={[{ src: "boards/dropdown", alt: "Drop-down: closed and open, empty and filled, default and hover, with specs", w: 1505, h: 2566 }]}>
-          <li><b>Closed</b> and <b>open</b>, empty and filled.</li>
-          <li>296 × 48 px, so forms line up across pages.</li>
-        </Shot>
+        <Pair
+          title="States"
+          images={[
+            { src: "boards/input-states", alt: "Simple input: empty, password, filled and error, in default, hover, focus and disabled", w: 3828, h: 3224, caption: "Simple input" },
+            { src: "boards/dropdown-states", alt: "Drop-down: closed and open, empty and filled, default and hover", w: 2370, h: 2948, caption: "Drop-down" },
+          ]}
+        >
+          <li>Input: empty, password, filled and <b>error</b>.</li>
+          <li>Drop-down: <b>closed</b> and <b>open</b>, empty and filled.</li>
+        </Pair>
+        <Pair
+          title="Specs"
+          images={[
+            { src: "boards/input-specs", alt: "Simple input specs: 296 by 48 px, 8 px radius, with padding", w: 1268, h: 980, caption: "Simple input" },
+            { src: "boards/dropdown-specs", alt: "Drop-down specs: 296 px wide, 8 px radius, with padding, closed and open", w: 1960, h: 980, caption: "Drop-down" },
+          ]}
+        >
+          <li>Both fixed at <b>296 × 48 px</b>, so forms line up across pages.</li>
+        </Pair>
       </Card>
 
       <Flow />
@@ -400,13 +436,16 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
         title={<>One grid for <A>every layout</A></>}
         intro="A 1328 px container that splits into one to six columns with a 16 px gutter, and a nine-step radius scale from 4 px to fully round."
       >
-        <Shot title="Grid" images={[{ src: "boards/grids", alt: "Grid board: one 1328 px block, then rows of 2, 3, 4 and 6 columns of 656, 432, 320 and 208 px", w: 1648, h: 2293 }]}>
-          <li>One, two, three, four or six columns.</li>
+        <Pair
+          title="Grid and radius"
+          images={[
+            { src: "boards/grids", alt: "Grid: one 1328 px block, then rows of 2, 3, 4 and 6 columns of 656, 432, 320 and 208 px", w: 2708, h: 3484, caption: "Grid" },
+            { src: "boards/radius", alt: "Radius scale: 2XS 4, XS 8, SM 12, MD 16, LG 20, XL 24, 2XL 32, 3XL 64 and Full", w: 2256, h: 2056, caption: "Radius" },
+          ]}
+        >
           <li>Rows, banners and card lists snap to the <b>same widths</b>.</li>
-        </Shot>
-        <Shot title="Radius" images={[{ src: "boards/radius", alt: "Radius scale: 2XS 4, XS 8, SM 12, MD 16, LG 20, XL 24, 2XL 32, 3XL 64 and Full", w: 1448, h: 1406 }]}>
-          <li>Nine named steps, from <b>2XS</b> to <b>Full</b>.</li>
-        </Shot>
+          <li>Nine radius steps, from <b>2XS</b> to <b>Full</b>.</li>
+        </Pair>
       </Card>
 
       <Flow />
@@ -440,10 +479,16 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
           </li>
           <li>Filmnet&apos;s colors and theme were adapted to fit within those rules.</li>
         </ul>
-        <Shot title="iOS safe areas" images={[{ src: "boards/ios-safe-area", alt: "iOS layout rules for the safe areas, margins and navigation bar on three iPhone sizes, with a table of values for each iPhone model", w: 6947, h: 2604 }]}>
+        <Pair
+          title="iOS safe areas"
+          images={[
+            { src: "boards/ios-safe-area-rules", alt: "iOS layout rules for the safe areas, margins and navigation bar, drawn on three iPhone sizes", w: 4906, h: 3336, caption: "Layout rules" },
+            { src: "boards/ios-safe-area-table", alt: "Table of frame size, cutout, safe areas and button position for each iPhone model", w: 4522, h: 2283, caption: "Values per iPhone model" },
+          ]}
+        >
           <li>Where content, the navigation bar and the <b>floating tab bar</b> may sit.</li>
           <li>Exact values for <b>every iPhone model</b>.</li>
-        </Shot>
+        </Pair>
         <p className="pull">
           Jakob&apos;s Law: users spend most of their time in other apps, so they expect yours to work the same way.
         </p>
