@@ -229,7 +229,7 @@ export const moreProjects: Project[] = [
     field: "Health",
     tags: ["B2C", "iOS"],
     description: "An AI wellness companion that turns a daily health check into a short, friendly video chat.",
-    image: "/assets/projects/checkapp/cover.webp",
+    image: "/assets/projects/checkapp/cover-v2.webp",
     caseStudyUrl: null,
     caseStudy: "checkapp",
   },

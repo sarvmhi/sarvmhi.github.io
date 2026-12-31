@@ -465,9 +465,12 @@
 /* ---------- CheckApp (ca-) ---------- */
 .cs .ca-hero img { border-radius: 12px; }
 .cs .ca-img { display: block; width: min(100%, 760px); height: auto; margin-inline: auto; border-radius: 14px; }
-.cs .ca-mid { width: min(100%, 520px); }
+.cs .ca-phones { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+.cs .ca-phone { margin: 0; width: 240px; }
+.cs .ca-phone img { box-sizing: border-box; display: block; width: 100%; height: auto; padding: 7px; background: #0b0c0e; border-radius: 16% / 7.6%; clip-path: none; box-shadow: 0 0 0 2px #b9bdc4, 0 24px 38px -10px rgb(20 22 26 / 0.34); }
+.cs .ca-phone figcaption { font-size: 13px; color: var(--cs-muted); text-align: center; margin-top: 16px; }
 .cs .ca-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: center; }
-@media (max-width: 760px) { .cs .ca-split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .cs .ca-split .ca-img { width: 240px; } }
+@media (max-width: 760px) { .cs .ca-split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .cs .ca-split .ca-phone { margin-inline: auto; } }
 
 /* ---------- Brain Bucks (bb-) ---------- */
 .cs .bb-row { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 28px; }

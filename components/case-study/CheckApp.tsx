@@ -22,6 +22,16 @@ function Img({ src, alt, w, h, className }: { src: string; alt: string; w: numbe
   return <img className={className} src={asset(`${IMG}/${src}.webp`)} alt={alt} width={w} height={h} loading="lazy" />;
 }
 
+/** One app screen in a plain phone frame */
+function Phone({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  return (
+    <figure className="ca-phone">
+      <Img src={`screen-${src}`} alt={alt} w={900} h={1948} />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export function CheckAppContent() {
   return (
     <div className="flow-wrap wrap">
@@ -55,7 +65,7 @@ export function CheckAppContent() {
           </div>
         </dl>
         <figure className="hero ca-hero">
-          <Img src="cover" alt="A hand holding a phone with the CheckApp home screen and its companion, Didi" w={1600} h={1200} />
+          <Img src="cover-v2" alt="A hand holding a phone with the CheckApp home screen and its companion, Didi" w={1600} h={1200} />
         </figure>
       </section>
 
@@ -92,7 +102,7 @@ export function CheckAppContent() {
         title={<>A character, not a <A>dashboard</A></>}
         intro="People choose a companion who guides every check-in, celebrates streaks and explains results in a familiar voice."
       >
-        <Img className="ca-img" src="companions" alt="Three companions: Didi the curious one, Cosmo the calm one and Milo the precise one" w={1215} h={638} />
+        <Img className="ca-img" src="companions-v2" alt="Three companions: Didi the curious one, Cosmo the calm one and Milo the precise one" w={1618} h={844} />
       </Card>
 
       <Flow />
@@ -104,7 +114,11 @@ export function CheckAppContent() {
         title={<>Setup as a <A>first conversation</A></>}
         intro="No long forms. After choosing a companion, people share their date of birth, height, weight and gender inside the chat, with native pickers."
       >
-        <Img className="ca-img" src="onboarding" alt="Onboarding screens: pick a companion, Didi gets ready, and date of birth asked in the chat" w={945} h={735} />
+        <div className="ca-phones">
+          <Phone src="ready" alt="Didi waves while the app gets ready" caption="Didi gets ready" />
+          <Phone src="dob" alt="Date of birth picker opened inside the chat" caption="Date of birth, in chat" />
+          <Phone src="gender" alt="Gender picker opened inside the chat" caption="Gender in one tap" />
+        </div>
       </Card>
 
       <Flow />
@@ -116,7 +130,9 @@ export function CheckAppContent() {
         title={<>One action, and a reason <A>to return</A></>}
         intro="Check Me, the one primary action, sits right under the companion. Streak cards show the week at a glance, and gentle nudges invite people back."
       >
-        <Img className="ca-img ca-mid" src="home" alt="Home screen with Didi, the Check Me button and a streak card, next to three streak card states" w={892} h={940} />
+        <div className="ca-phones">
+          <Phone src="home" alt="Home screen with Didi, the Check Me button and a weekly streak card" />
+        </div>
       </Card>
 
       <Flow />
@@ -141,7 +157,7 @@ export function CheckAppContent() {
         intro="Health results can feel like a black box, so the scan becomes something people can read and act on."
       >
         <div className="ca-split">
-          <Img className="ca-img" src="result" alt="Scan details: overall status, four markers, a summary and recommended next steps" w={375} h={750} />
+          <Phone src="scan" alt="Scan details: overall status, four markers, a summary and recommended next steps" />
           <ul className="dots">
             <li>
               <b>Visible thinking:</b> each analysis step is listed while Didi works, so waiting feels transparent
