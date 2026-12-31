@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CaseStudyLink } from "@/components/case-study/CaseStudyLink";
 import { ProjectDeck } from "@/components/ProjectDeck";
 import { AboutContent } from "@/components/sections/About";
 import { ExperienceContent } from "@/components/sections/Experience";
@@ -55,6 +56,7 @@ export default function Page() {
           <ResearchContent />
         </Frame>
       </section>
+      <CaseStudyLink />
     </>
   );
 }
