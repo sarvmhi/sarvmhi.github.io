@@ -29,7 +29,7 @@ function Shot({ name, label, children, hint }: { name: string; label: string; ch
         <h2 className="label">{label}</h2>
         <ul className="dots">{children}</ul>
       </div>
-      <Compare before={`${IMG}/${name}_before.webp`} after={`${IMG}/${name}_after.webp`} label={label} />
+      <Compare before={`${IMG}/screens/${name}_before.webp`} after={`${IMG}/screens/${name}_after.webp`} label={label} />
       {hint && <p className="hint">Drag to compare</p>}
     </div>
   );
@@ -80,7 +80,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
           <figure className="hero tv-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={asset(`${IMG}/home_after.webp`)}
+              src={asset(`${IMG}/screens/home_after.webp`)}
               alt="Redesigned Filmnet TV home screen with a large hero banner and content rows"
               width={1470}
               height={833}
