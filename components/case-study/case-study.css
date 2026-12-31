@@ -100,10 +100,9 @@
 
 /* before / after compare */
 .cs .cmp-block + .cmp-block { margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--cs-line); }
-/* TV screens: name on the left, points at the top right */
-.cs .cmp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 28px; align-items: start; margin-bottom: 20px; }
+/* TV screens: name, then the points under it, then the TV */
+.cs .cmp-top { display: flex; flex-direction: column; gap: 10px; max-width: var(--cs-text-w); margin-bottom: 28px; }
 .cs h2.label { font-family: inherit; font-size: 13px; font-weight: 700; line-height: 27px; color: var(--cs-rose); }
-@media (max-width: 760px) { .cs .cmp-top { grid-template-columns: 1fr; gap: 10px; } }
 .cs .cmp-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; align-items: start; margin-bottom: 12px; }
 .cs .cmp-text h3 { font-family: var(--cs-display); font-size: 20px; font-weight: 600; }
 @media (max-width: 760px) { .cs .cmp-text { grid-template-columns: 1fr; gap: 10px; } }
@@ -114,17 +113,20 @@
 /* mockups sit a little smaller than the card */
 @media (min-width: 761px) { .cs .cmp-wrap, .cs .hero { width: 86%; margin-inline: auto; } }
 .cs .cmp-wrap { padding-top: 36px; position: relative; }
-.cs .cmp { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1500 / 993; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.cs .cmp { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1470 / 833; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+/* a TV without a stand: only a very thin silver edge around the picture */
+.cs .cmp, .cs .tv-frame { box-sizing: border-box; border: 3px solid transparent; border-radius: 8px; background: linear-gradient(#111, #111) padding-box, linear-gradient(160deg, #eef0f3, #a8aeb7 45%, #d9dce1 70%, #9aa1ab) border-box; box-shadow: 0 22px 44px -22px rgb(20 22 26 / 0.45); }
+.cs .cmp img, .cs .tv-frame img { border-radius: 5px; }
 .cs .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 .cs .cmp .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.cs .cmp .handle { position: absolute; top: 0; bottom: 14%; left: var(--pos); width: 2px; margin-left: -1px; background: var(--cs-rose); pointer-events: none; }
-.cs .cmp .grip { position: absolute; top: 43%; left: var(--pos); transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 50%; background: var(--cs-rose); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); pointer-events: none; }
+.cs .cmp .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--cs-rose); pointer-events: none; }
+.cs .cmp .grip { position: absolute; top: 50%; left: var(--pos); transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 50%; background: var(--cs-rose); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); pointer-events: none; }
 .cs .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
 .cs .cmp input:focus-visible ~ .grip { outline: 2px solid var(--cs-rose); outline-offset: 4px; }
 .cs .tag { position: absolute; top: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
 .cs .tag.b { left: 0; background: var(--cs-slot); color: var(--cs-muted); }
 .cs .tag.a { right: 0; background: var(--cs-rose); color: #fff; }
-.cs .hint { font-size: 13px; color: var(--cs-muted); text-align: center; margin-top: 2px; }
+.cs .hint { font-size: 13px; color: var(--cs-muted); text-align: center; margin-top: 14px; }
 
 /* trade-offs */
 .cs .trade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

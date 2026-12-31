@@ -21,7 +21,7 @@ export const FILMNET_TV_SECTIONS = [
   { id: "bts", label: "11 Behind" },
 ];
 
-/** A before/after screen: its name on the left, what changed at the top right, then the comparison. */
+/** A before/after screen: its name, what changed under it, then the comparison on a TV. */
 function Shot({ name, label, children, hint }: { name: string; label: string; children: ReactNode; hint?: boolean }) {
   return (
     <div className="cmp-block">
@@ -77,13 +77,13 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
               <dd>Oct – Dec 2025</dd>
             </div>
           </dl>
-          <figure className="hero">
+          <figure className="hero tv-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={asset(`${IMG}/home_after.webp`)}
               alt="Redesigned Filmnet TV home screen with a large hero banner and content rows"
-              width={1500}
-              height={993}
+              width={1470}
+              height={833}
             />
           </figure>
         </section>
