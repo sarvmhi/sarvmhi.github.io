@@ -44,7 +44,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
           <h1 style={{ marginTop: 18 }}>
             Reframing Filmnet TV for <A>lean-back</A> viewing
           </h1>
-          <div className="copy">
+          <div className="copy line">
             <p>
               A lighter, <b>remote-first</b> experience with one goal: get people from the couch to playback as fast as
               possible.
@@ -107,22 +107,6 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
               </p>
             </div>
           </div>
-          <div className="stats">
-            <div className="stat">
-              <div className="n">
-                2–3<i> m</i>
-              </div>
-              <div className="l">Typical viewing distance</div>
-            </div>
-            <div className="stat">
-              <div className="n">1</div>
-              <div className="l">Remote, no touch, no keyboard</div>
-            </div>
-            <div className="stat">
-              <div className="n">3</div>
-              <div className="l">TV platforms benchmarked: Google TV, Android TV, Apple TV</div>
-            </div>
-          </div>
         </Card>
 
         <Flow />
@@ -158,7 +142,12 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
               </p>
             </div>
           </div>
-          <p className="pull">TV users want to decide quickly, start watching immediately, and barely notice the interface.</p>
+          <div className="bench">
+            <span className="n">3</span>
+            <p>
+              TV platforms researched: <b>Apple TV</b>, <b>Android TV</b> and <b>Google TV</b>
+            </p>
+          </div>
           <div className="rules" aria-label="TV design principles">
             {[
               "Simple, focused layouts",
