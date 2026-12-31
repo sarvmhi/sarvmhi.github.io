@@ -21,7 +21,7 @@
 .cs p { margin: 0; color: var(--cs-muted); }
 .cs b, .cs strong { font-weight: 700; color: var(--cs-ink); }
 .cs h1, .cs h2, .cs h3 { margin: 0; color: var(--cs-ink); text-wrap: balance; }
-.cs h1 { font-family: var(--cs-display); font-weight: 800; font-size: clamp(32px, 4.4vw, 44px); line-height: 1.12; letter-spacing: -0.01em; }
+.cs h1 { font-family: var(--cs-display); font-weight: 600; font-size: clamp(30px, 4vw, 40px); line-height: 1.12; letter-spacing: -0.01em; }
 .cs h2 { font-family: var(--cs-display); font-weight: 700; font-size: clamp(26px, 3vw, 32px); line-height: 1.18; }
 .cs h3 { font-weight: 700; font-size: 20px; line-height: 1.3; }
 .cs em.accent { font-style: italic; background: linear-gradient(to right, var(--cs-rose) 40%, var(--cs-coral)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
