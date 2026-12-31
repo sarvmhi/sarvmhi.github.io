@@ -6,7 +6,7 @@ import type { CaseStudyId } from "./CaseStudyModal";
 
 const CaseStudyModal = dynamic(() => import("./CaseStudyModal").then((m) => m.CaseStudyModal));
 
-const IDS: CaseStudyId[] = ["filmnet-tv", "filmnet-ds", "filmnet-ios", "research-game", "brain-bucks", "filio"];
+const IDS: CaseStudyId[] = ["filmnet-tv", "filmnet-ds", "filmnet-ios", "research-game", "brain-bucks", "filio", "checkapp"];
 const noop = () => () => {};
 const fromUrl = () => new URLSearchParams(window.location.search).get("case");
 

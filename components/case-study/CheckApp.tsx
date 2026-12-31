@@ -1,0 +1,175 @@
+import { asset } from "@/lib/asset";
+import { A, Card, Flow } from "./parts";
+
+/*
+ * CheckApp: an AI wellness companion for iOS. The pictures are cut from Sarvin's own case study page.
+ */
+const IMG = "/assets/projects/checkapp";
+
+export const CHECKAPP_SECTIONS = [
+  { id: "start", label: "Intro" },
+  { id: "problem", label: "01 Problem" },
+  { id: "companion", label: "02 Companion" },
+  { id: "onboarding", label: "03 Onboarding" },
+  { id: "home", label: "04 Home" },
+  { id: "checkin", label: "05 Check-in" },
+  { id: "results", label: "06 Results" },
+  { id: "language", label: "07 Visual language" },
+];
+
+function Img({ src, alt, w, h, className }: { src: string; alt: string; w: number; h: number; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={className} src={asset(`${IMG}/${src}.webp`)} alt={alt} width={w} height={h} loading="lazy" />;
+}
+
+export function CheckAppContent() {
+  return (
+    <div className="flow-wrap wrap">
+      <section className="card" id="cs-start">
+        <div className="tagline">
+          <span>AI health app</span>
+          <span>iOS application</span>
+        </div>
+        <h1 style={{ marginTop: 18 }}>
+          A daily health check-in that feels like <A>talking to a friend</A>
+        </h1>
+        <div className="copy">
+          <p>
+            CheckApp is an AI wellness companion. Every day, people record a short video. Their companion reads visual
+            cues such as tongue color, coating, moisture and texture, explains the result in plain language and suggests
+            simple next steps.
+          </p>
+        </div>
+        <dl className="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Product Designer, from user flows and wireframes to the final UI</dd>
+          </div>
+          <div>
+            <dt>Scope</dt>
+            <dd>62 screens, 9 core user flows</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </div>
+        </dl>
+        <figure className="hero ca-hero">
+          <Img src="cover" alt="A hand holding a phone with the CheckApp home screen and its companion, Didi" w={1600} h={1200} />
+        </figure>
+      </section>
+
+      <Flow />
+
+      <Card
+        id="problem"
+        no="01"
+        label="The problem"
+        title={<>Easy to download, <A>easy to forget</A></>}
+        intro="People want to know how they're doing, but most health tools feel like paperwork. So the app gets opened once, then forgotten."
+      >
+        <div className="qs">
+          {[
+            ["Feels clinical", "Jargon and forms make it feel like a doctor's visit"],
+            ["No daily habit", "Nothing brings people back, so trends stay invisible"],
+            ["Unclear results", "Raw scores with no context and no next step"],
+          ].map(([k, v]) => (
+            <div className="q" key={k}>
+              <span className="label">{k}</span>
+              <h3>{v}</h3>
+            </div>
+          ))}
+        </div>
+        <p className="pull">How might we turn a daily health check into a small ritual people look forward to?</p>
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="companion"
+        no="02"
+        label="Companion"
+        title={<>A character, not a <A>dashboard</A></>}
+        intro="People choose a companion who guides every check-in, celebrates streaks and explains results in a familiar voice."
+      >
+        <Img className="ca-img" src="companions" alt="Three companions: Didi the curious one, Cosmo the calm one and Milo the precise one" w={1215} h={638} />
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="onboarding"
+        no="03"
+        label="Onboarding"
+        title={<>Setup as a <A>first conversation</A></>}
+        intro="No long forms. After choosing a companion, people share their date of birth, height, weight and gender inside the chat, with native pickers."
+      >
+        <Img className="ca-img" src="onboarding" alt="Onboarding screens: pick a companion, Didi gets ready, and date of birth asked in the chat" w={945} h={735} />
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="home"
+        no="04"
+        label="Home and streaks"
+        title={<>One action, and a reason <A>to return</A></>}
+        intro="Check Me, the one primary action, sits right under the companion. Streak cards show the week at a glance, and gentle nudges invite people back."
+      >
+        <Img className="ca-img ca-mid" src="home" alt="Home screen with Didi, the Check Me button and a streak card, next to three streak card states" w={892} h={940} />
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="checkin"
+        no="05"
+        label="Daily check-in"
+        title={<>Check in with <A>one short video</A></>}
+        intro="Check Me opens a chat where Didi asks for a quick selfie video. Recording, upload, analysis and reply all happen in the same conversation."
+      >
+        <Img className="ca-img" src="checkin" alt="Four steps: Didi starts the check-in, record a short video, upload and analyze, results in the chat" w={1272} h={770} />
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="results"
+        no="06"
+        label="AI results"
+        title={<>AI that <A>shows its work</A></>}
+        intro="Health results can feel like a black box, so the scan becomes something people can read and act on."
+      >
+        <div className="ca-split">
+          <Img className="ca-img" src="result" alt="Scan details: overall status, four markers, a summary and recommended next steps" w={375} h={750} />
+          <ul className="dots">
+            <li>
+              <b>Visible thinking:</b> each analysis step is listed while Didi works, so waiting feels transparent
+            </li>
+            <li>
+              <b>Status at a glance:</b> Looks Good, Worth Watching, Needs Attention or Scan Again
+            </li>
+            <li>
+              <b>Four readable markers:</b> tongue color, coating, moisture and surface texture, in plain words
+            </li>
+            <li>
+              <b>Clear next steps:</b> a short summary, recommended actions and the full conversation
+            </li>
+          </ul>
+        </div>
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="language"
+        no="07"
+        label="Visual language"
+        title={<>Soft, friendly and <A>quietly trustworthy</A></>}
+        intro="A light, calm interface built on olive greens, generous radii and Inter, with soft 3D characters that make health feel approachable instead of clinical."
+      >
+        <Img className="ca-img" src="components" alt="UI components: streak cards, nudges, plan card, status chips and navigation states" w={1218} h={585} />
+      </Card>
+    </div>
+  );
+}

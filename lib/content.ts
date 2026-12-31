@@ -168,7 +168,7 @@ export type Project = {
   image: string | null;
   caseStudyUrl: string | null;
   // A case study built into the site: "View Case Study" opens it over the page
-  caseStudy?: "filmnet-tv" | "filmnet-ds" | "filmnet-ios" | "brain-bucks" | "filio";
+  caseStudy?: "filmnet-tv" | "filmnet-ds" | "filmnet-ios" | "brain-bucks" | "filio" | "checkapp";
 };
 
 export const projects: Project[] = [
@@ -204,7 +204,7 @@ export const projects: Project[] = [
   },
 ];
 
-// Second carousel, under the first: two freelance projects.
+// Second carousel, under the first: more projects.
 export const moreProjects: Project[] = [
   {
     title: "Brain Bucks",
@@ -223,6 +223,15 @@ export const moreProjects: Project[] = [
     image: "/assets/projects/filio/cover.webp",
     caseStudyUrl: null,
     caseStudy: "filio",
+  },
+  {
+    title: "CheckApp",
+    field: "Health",
+    tags: ["B2C", "iOS"],
+    description: "An AI wellness companion that turns a daily health check into a short, friendly video chat.",
+    image: "/assets/projects/checkapp/cover.webp",
+    caseStudyUrl: null,
+    caseStudy: "checkapp",
   },
 ];
 

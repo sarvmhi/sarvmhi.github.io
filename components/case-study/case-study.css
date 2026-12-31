@@ -462,6 +462,13 @@
   .cs .ios-stats { grid-template-columns: 1fr; }
 }
 
+/* ---------- CheckApp (ca-) ---------- */
+.cs .ca-hero img { border-radius: 12px; }
+.cs .ca-img { display: block; width: min(100%, 760px); height: auto; margin-inline: auto; border-radius: 14px; }
+.cs .ca-mid { width: min(100%, 520px); }
+.cs .ca-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: center; }
+@media (max-width: 760px) { .cs .ca-split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .cs .ca-split .ca-img { width: 240px; } }
+
 /* ---------- Brain Bucks (bb-) ---------- */
 .cs .bb-row { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 28px; }
 .cs .bb-row img { display: block; height: auto; max-width: 100%; border-radius: 0; filter: drop-shadow(0 24px 30px rgb(20 22 26 / 0.28)); }
