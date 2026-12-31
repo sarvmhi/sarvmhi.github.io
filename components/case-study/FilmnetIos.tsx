@@ -55,8 +55,7 @@ export function FilmnetIosContent({ onClose }: { onClose: () => void }) {
       {/* INTRO */}
       <section className="card" id="cs-start">
         <div className="tagline">
-          <span>Filmnet</span>
-          <span>iOS app</span>
+          <span>iOS application</span>
           <span className="ship">Shipped</span>
         </div>
         <h1 style={{ marginTop: 18 }}>
@@ -64,27 +63,23 @@ export function FilmnetIosContent({ onClose }: { onClose: () => void }) {
         </h1>
         <div className="copy">
           <p>
-            Filmnet&apos;s iOS app looked years out of date and followed neither the Filmnet design system nor
-            Apple&apos;s Human Interface Guidelines. For iPhone users, it felt like a foreign object on their phone.
-          </p>
-          <p>
             I redesigned the app end to end on <b>Apple&apos;s Human Interface Guidelines and Liquid Glass</b>, so it
             behaves the way iPhone users already expect. After launch, its App Store rating rose from{" "}
-            <b>3.7 to 4.5</b> and active users grew by <b>20%</b>.
+            <b>3.7 to 4.2</b> and active users grew by <b>10%</b>.
           </p>
         </div>
         <dl className="meta">
           <div>
-            <dt>My role</dt>
-            <dd>Product designer · designed every screen end to end</dd>
+            <dt>Role</dt>
+            <dd>Product Designer, designed every screen end to end</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>1 product designer, 6 developers and the CTO</dd>
           </div>
           <div>
             <dt>Timeline</dt>
-            <dd>About 3 weeks</dd>
-          </div>
-          <div>
-            <dt>Platform</dt>
-            <dd>iOS · Human Interface Guidelines · Liquid Glass</dd>
+            <dd>1 month</dd>
           </div>
         </dl>
         <figure className="hero ios-hero">
@@ -400,19 +395,19 @@ export function FilmnetIosContent({ onClose }: { onClose: () => void }) {
         <div className="stats ios-stats">
           <div className="stat">
             <div className="n">
-              3.7<i>→</i>4.5
+              3.7<i>→</i>4.2
             </div>
             <div className="l">App Store rating after launch</div>
           </div>
           <div className="stat">
             <div className="n">
-              +20<i>%</i>
+              +10<i>%</i>
             </div>
             <div className="l">Active users</div>
           </div>
           <div className="stat">
             <div className="n">
-              3<i> weeks</i>
+              1<i> month</i>
             </div>
             <div className="l">From first screen to handoff</div>
           </div>

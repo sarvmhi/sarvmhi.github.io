@@ -398,19 +398,21 @@
 .cs .ios-text { display: flex; flex-direction: column; gap: 8px; }
 .cs .ios-text h3 + p, .cs .ios-text p + h3 { margin-top: 2px; }
 .cs .ios-text p + h3, .cs .ios-text ul + h3 { margin-top: 14px; }
-.cs .ios-list, .cs .ios-steps { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.5; color: var(--cs-muted); }
+.cs .ios-list, .cs .ios-steps { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--cs-muted); }
 .cs .ios-steps li::marker { color: var(--cs-rose); font-weight: 700; }
 .cs .ios-steps b { color: var(--cs-ink); }
 
 .cs .ios-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cs .ios-principles > div { background: var(--cs-slot); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .cs .ios-num { width: 30px; height: 30px; border-radius: 50%; background: var(--cs-rose); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-.cs .ios-principles p { font-size: 15px; line-height: 1.5; }
+/* same type as the TV case study: Playfair 20/600 card titles, 15.5px card text, 17px lists */
+.cs .ios-principles h3, .cs .ios-glass-demo h3 { font-family: var(--cs-display); font-size: 20px; font-weight: 600; }
+.cs .ios-principles p { font-size: 15.5px; line-height: 1.55; }
 
 /* glass demos: drawn in CSS on a dark stage, like the app */
 .cs .ios-glass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cs .ios-glass-demo { display: flex; flex-direction: column; gap: 8px; }
-.cs .ios-glass-demo p { font-size: 15px; line-height: 1.5; }
+.cs .ios-glass-demo p { font-size: 15.5px; line-height: 1.55; }
 .cs .ios-glass-stage { height: 200px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; margin-bottom: 8px;
   background: radial-gradient(120% 90% at 30% 10%, #5a2a36 0%, transparent 60%), radial-gradient(90% 80% at 90% 100%, #2b3a55 0%, transparent 60%), #1c1c1c; }
 .cs .ios-glass-stage.wide { height: 150px; flex-direction: row; }
@@ -439,13 +441,14 @@
 .cs .ios-path { background: var(--cs-slot); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .cs .ios-path-who { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--cs-rose); padding: 4px 11px; border-radius: 999px; }
 .cs .ios-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
-.cs .ios-path li { position: relative; padding: 9px 0 9px 22px; font-size: 15px; font-weight: 700; }
+.cs .ios-path li { position: relative; padding: 9px 0 9px 22px; font-size: 15.5px; font-weight: 700; }
 .cs .ios-path li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--cs-rose); }
 .cs .ios-path li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 25px; bottom: -14px; width: 1.5px; background: rgb(181 101 118 / 0.4); }
 .cs .ios-path li.end { color: var(--cs-rose); }
 .cs .ios-path li.end::before { background: var(--cs-rose); }
 .cs .ios-path p { font-size: 13.5px; color: var(--cs-muted); line-height: 1.45; margin-top: auto; }
 .cs .ios-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 28px; }
+.cs .ios-stats .n { font-size: clamp(36px, 5vw, 44px); }
 
 @media (max-width: 860px) {
   .cs .ios-row, .cs .ios-row.flip, .cs .ios-nav-note { grid-template-columns: minmax(0, 1fr); }

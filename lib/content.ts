@@ -197,7 +197,7 @@ export const projects: Project[] = [
     field: "Media",
     tags: ["B2C", "iOS"],
     description:
-      "A native iPhone redesign on Apple's guidelines and Liquid Glass that lifted the App Store rating from 3.7 to 4.5.",
+      "A native iPhone redesign on Apple's guidelines and Liquid Glass that lifted the App Store rating from 3.7 to 4.2.",
     image: "/assets/projects/filmnet-ios/cover-iphone-18.webp",
     caseStudyUrl: null,
     caseStudy: "filmnet-ios",

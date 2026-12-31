@@ -74,7 +74,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
             </div>
             <div>
               <dt>Timeline</dt>
-              <dd>Oct – Dec 2025</dd>
+              <dd>2 months</dd>
             </div>
           </dl>
           <figure className="hero tv-frame">
