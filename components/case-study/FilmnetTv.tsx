@@ -38,8 +38,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
         {/* INTRO */}
         <section className="card" id="cs-start">
           <div className="tagline">
-            <span>Filmnet</span>
-            <span>TV v2.0</span>
+            <span>TV application</span>
             <span className="ship">Shipped</span>
           </div>
           <h1 style={{ marginTop: 18 }}>
@@ -47,14 +46,8 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
           </h1>
           <div className="copy">
             <p>
-              TV is one of the most important platforms in the Filmnet ecosystem. It is watched in shared, family
-              settings, supports longer sessions and plays a direct role in subscription retention. Yet the TV app had
-              not had a real UX update in years.
-            </p>
-            <p>
-              Instead of starting with visuals, we stepped back to understand where users struggled. The result was a
-              lighter, <b>remote-first</b> experience built around one goal: get people from the couch to playback as
-              fast as possible.
+              A lighter, <b>remote-first</b> experience with one goal: get people from the couch to playback as fast as
+              possible.
             </p>
           </div>
           <dl className="meta">
