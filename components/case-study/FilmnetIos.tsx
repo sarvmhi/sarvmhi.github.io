@@ -22,16 +22,17 @@ export const FILMNET_IOS_SECTIONS = [
   { id: "outcome", label: "10 Outcome" },
 ];
 
-/** A screen in an iPhone frame. `scroll` lets a long screen scroll inside the frame. */
+/** A screen in an iPhone 18 Pro Max frame. `scroll` lets a long screen scroll inside the frame. */
 function Phone({ src, alt, scroll, caption }: { src: string; alt: string; scroll?: boolean; caption?: string }) {
   return (
     <figure className="ios-fig">
       <div className={`ios-phone${scroll ? " scroll" : ""}`}>
-        <span className="ios-island" aria-hidden />
         <div className="ios-screen" tabIndex={scroll ? 0 : undefined} aria-label={scroll ? `${alt} (scrolls)` : undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(`${IMG}/${src}.webp`)} alt={alt} loading="lazy" />
+          <img src={asset(`${IMG}/iphone-18/${src}.webp`)} alt={alt} loading="lazy" />
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="ios-frame" src={asset(`${IMG}/iphone-18/frame.svg`)} alt="" aria-hidden />
       </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
@@ -89,7 +90,7 @@ export function FilmnetIosContent({ onClose }: { onClose: () => void }) {
         <figure className="hero ios-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset(`${IMG}/cover.webp`)}
+            src={asset(`${IMG}/cover-iphone-18.webp`)}
             alt="Three iPhone screens of the Filmnet app: categories, home and a series page"
             width={1600}
             height={1200}
