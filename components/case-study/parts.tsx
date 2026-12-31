@@ -26,7 +26,8 @@ export function Card({
   no: string;
   label: string;
   mine?: boolean;
-  title: ReactNode;
+  /** left out, the label is the only heading */
+  title?: ReactNode;
   intro?: ReactNode;
   children: ReactNode;
 }) {
@@ -35,8 +36,8 @@ export function Card({
       <span className="step-no">{no}</span>
       <div className="head">
         {mine && <span className="mine">My work</span>}
-        <span className="label">{label}</span>
-        <h2>{title}</h2>
+        {title ? <span className="label">{label}</span> : <h2 className="label">{label}</h2>}
+        {title && <h2>{title}</h2>}
         {intro && <p>{intro}</p>}
       </div>
       {children}

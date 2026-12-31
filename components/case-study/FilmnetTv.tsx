@@ -260,7 +260,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
 
         <Flow />
 
-        <Card id="tradeoffs" no="07" label="Trade-offs" title={<>What we chose, and what <A>we gave up</A></>}>
+        <Card id="tradeoffs" no="07" label="Trade-offs">
           <div className="trade">
             {[
               ["Readability", "content density", <>Larger cards meant fewer items on screen, but faster recognition from the couch.</>],
@@ -280,7 +280,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
 
         <Flow />
 
-        <Card id="system" no="08" label="Design system & platforms" mine title={<>Making the system <A>TV-ready</A></>}>
+        <Card id="system" no="08" label="Design system & platforms">
           <div className="two">
             <div>
               <h3>Design system expansion</h3>
@@ -316,8 +316,6 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
           id="postlaunch"
           no="09"
           label="Post-launch"
-          mine
-          title={<>The Back button that <A>led nowhere</A></>}
           intro={
             <>
               The launch coincided with internet outages in Iran, which blocked the A/B test we had planned. Instead, I
@@ -381,7 +379,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
 
         <Flow />
 
-        <Card id="changed" no="10" label="What changed" title={<>The <A>outcome</A></>}>
+        <Card id="changed" no="10" label="What changed">
           <ul className="changes">
             {(
               [
@@ -404,7 +402,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
 
         <Flow />
 
-        <Card id="bts" no="11" label="Behind the scenes" title={<>What <A>it took</A></>}>
+        <Card id="bts" no="11" label="Behind the scenes">
           <ol className="bts">
             <li>
               <div>
