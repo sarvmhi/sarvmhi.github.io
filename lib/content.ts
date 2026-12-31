@@ -218,9 +218,9 @@ export const moreProjects: Project[] = [
   {
     title: "Filio",
     field: "Construction",
-    tags: ["B2B", "Web"],
-    description: "A project management platform that keeps site photos and reports in one place: +36% project visibility, −41% time finding media.",
-    image: "/assets/projects/filio/cover.webp",
+    tags: ["B2B", "Web", "Mobile"],
+    description: "A construction platform that keeps site photos and reports in one place: +36% project visibility, −41% time finding media.",
+    image: "/assets/projects/filio/cover-tablet.webp",
     caseStudyUrl: null,
     caseStudy: "filio",
   },
