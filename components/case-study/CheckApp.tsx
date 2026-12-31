@@ -144,7 +144,35 @@ export function CheckAppContent() {
         title={<>Check in with <A>one short video</A></>}
         intro="Check Me opens a chat where Didi asks for a quick selfie video. Recording, upload, analysis and reply all happen in the same conversation."
       >
-        <Img className="ca-img" src="checkin" alt="Four steps: Didi starts the check-in, record a short video, upload and analyze, results in the chat" w={1272} h={770} />
+        <div className="ca-split">
+          <Img className="ca-cut" src="chat-result" alt="The check-in chat: the video, its status and a short plain-language result" w={906} h={1054} />
+          <ol className="bts">
+            <li>
+              <div>
+                <h3>Didi starts the check-in</h3>
+                <p>A friendly message asks for a quick video.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Record a short video</h3>
+                <p>A circular recorder with a live timer keeps it light.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Upload and analyze</h3>
+                <p>The video stays in the chat while Didi works on it.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Results, right in the chat</h3>
+                <p>A status and a short summary, with the full scan one tap away.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </Card>
 
       <Flow />
@@ -184,7 +212,28 @@ export function CheckAppContent() {
         title={<>Soft, friendly and <A>quietly trustworthy</A></>}
         intro="A light, calm interface built on olive greens, generous radii and Inter, with soft 3D characters that make health feel approachable instead of clinical."
       >
-        <Img className="ca-img" src="components" alt="UI components: streak cards, nudges, plan card, status chips and navigation states" w={1218} h={585} />
+        <ul className="ca-colors" aria-label="Colors">
+          {[
+            ["Olive Deep", "#2f4409"],
+            ["Primary", "#658532"],
+            ["Leaf", "#92b050"],
+            ["Mint Tint", "#e6eadb"],
+            ["Streak", "#ff8b00"],
+            ["Ink", "#111111"],
+          ].map(([name, color]) => (
+            <li key={name}>
+              <i style={{ background: color }} />
+              {name}
+            </li>
+          ))}
+        </ul>
+        <div className="ca-ui">
+          <Img src="ui-picker" alt="Date of birth picker with a Confirm button" w={836} h={780} />
+          <div>
+            <Img src="ui-action" alt="Check Me button and weekly streak card" w={854} h={516} />
+            <Img src="ui-markers" alt="Four scan markers with their results" w={842} h={494} />
+          </div>
+        </div>
       </Card>
     </div>
   );
