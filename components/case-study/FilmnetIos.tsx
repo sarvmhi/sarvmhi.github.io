@@ -49,7 +49,7 @@ function Screen({ children, phones, flip }: { children: React.ReactNode; phones:
   );
 }
 
-export function FilmnetIosContent({ onClose }: { onClose: () => void }) {
+export function FilmnetIosContent() {
   return (
     <div className="flow-wrap wrap">
       {/* INTRO */}
@@ -435,12 +435,6 @@ export function FilmnetIosContent({ onClose }: { onClose: () => void }) {
             </div>
           </li>
         </ol>
-        <div className="end">
-          <span className="small">Filmnet · iOS</span>
-          <button type="button" className="pill glass" onClick={onClose}>
-            Close case study
-          </button>
-        </div>
       </Card>
     </div>
   );
