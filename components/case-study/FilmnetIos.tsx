@@ -55,6 +55,7 @@ export function FilmnetIosContent() {
       {/* INTRO */}
       <section className="card" id="cs-start">
         <div className="tagline">
+          <span>VOD platform</span>
           <span>iOS application</span>
           <span className="ship">Shipped</span>
         </div>

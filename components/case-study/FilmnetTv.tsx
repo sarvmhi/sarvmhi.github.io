@@ -45,12 +45,13 @@ function Screens({ id, no, children }: { id: string; no: string; children: React
   );
 }
 
-export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
+export function FilmnetTvContent() {
   return (
       <div className="flow-wrap wrap">
         {/* INTRO */}
         <section className="card" id="cs-start">
           <div className="tagline">
+            <span>VOD platform</span>
             <span>TV application</span>
             <span className="ship">Shipped</span>
           </div>
@@ -429,11 +430,6 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
               </div>
             </li>
           </ol>
-          <div className="end">
-            <button type="button" className="pill glass" onClick={onClose}>
-              Close case study
-            </button>
-          </div>
         </Card>
       </div>
   );

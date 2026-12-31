@@ -210,7 +210,7 @@ function ThreeLayers() {
   );
 }
 
-export function ResearchGameContent({ onClose }: { onClose: () => void }) {
+export function ResearchGameContent() {
   return (
     <div className="flow-wrap wrap">
       {/* INTRO */}
@@ -577,20 +577,13 @@ export function ResearchGameContent({ onClose }: { onClose: () => void }) {
           </li>
         </ol>
         <p className="nda">
-          Figures of the game screens and flowchart are from the paper, published open access under CC BY 4.0. Charts
-          are redrawn from its tables.
+          Figures of the game screens and flowchart are from{" "}
+          <a href={PAPER_URL} target="_blank" rel="noreferrer" style={{ color: "var(--cs-rose)", fontWeight: 700, textDecoration: "underline" }}>
+            the paper
+          </a>
+          , published open access in Entertainment Computing 56 (2026) 101072 under CC BY 4.0. Charts are redrawn from
+          its tables.
         </p>
-        <div className="end">
-          <span className="small">Entertainment Computing 56 (2026) 101072</span>
-          <div className="rg-end-btns">
-            <a className="pill glass" href={PAPER_URL} target="_blank" rel="noreferrer">
-              Read the paper
-            </a>
-            <button type="button" className="pill glass" onClick={onClose}>
-              Close case study
-            </button>
-          </div>
-        </div>
       </Card>
     </div>
   );

@@ -86,13 +86,14 @@ function Pair({ title, images, stack, children }: { title: string; images: Board
   );
 }
 
-export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
+export function FilmnetDsContent() {
   return (
     <div className="flow-wrap wrap">
       {/* INTRO */}
       <section className="card" id="cs-start">
         <div className="tagline">
           <span>Filmnet</span>
+          <span>VOD platform</span>
           <span>Design System</span>
           <span className="ship">Shipped</span>
         </div>
@@ -581,12 +582,6 @@ export function FilmnetDsContent({ onClose }: { onClose: () => void }) {
             </div>
           </li>
         </ol>
-        <div className="end">
-          <span className="small">Filmnet Design System · 2025</span>
-          <button type="button" className="pill glass" onClick={onClose}>
-            Close case study
-          </button>
-        </div>
       </Card>
     </div>
   );
