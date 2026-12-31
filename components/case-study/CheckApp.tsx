@@ -65,7 +65,7 @@ export function CheckAppContent() {
           </div>
         </dl>
         <figure className="hero ca-hero">
-          <Img src="cover-v2" alt="A hand holding a phone with the CheckApp home screen and its companion, Didi" w={1600} h={1200} />
+          <Img src="cover-companions" alt="The CheckApp home screen on a tilted phone, next to the three companions: Didi, Cosmo and Milo" w={1600} h={1200} />
         </figure>
       </section>
 
