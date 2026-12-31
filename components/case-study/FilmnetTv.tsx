@@ -21,16 +21,29 @@ export const FILMNET_TV_SECTIONS = [
   { id: "bts", label: "11 Behind" },
 ];
 
+/** A before/after screen: its name on the left, what changed at the top right, then the comparison. */
 function Shot({ name, label, children, hint }: { name: string; label: string; children: ReactNode; hint?: boolean }) {
   return (
     <div className="cmp-block">
-      <div className="cmp-text">{children}</div>
+      <div className="cmp-top">
+        <h2 className="label">{label}</h2>
+        <ul className="dots">{children}</ul>
+      </div>
       <Compare before={`${IMG}/${name}_before.webp`} after={`${IMG}/${name}_after.webp`} label={label} />
       {hint && <p className="hint">Drag to compare</p>}
     </div>
   );
 }
 
+/** A card with only before/after screens, no title of its own */
+function Screens({ id, no, children }: { id: string; no: string; children: ReactNode }) {
+  return (
+    <section className="card" id={`cs-${id}`}>
+      <span className="step-no">{no}</span>
+      {children}
+    </section>
+  );
+}
 
 export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
   return (
@@ -115,7 +128,6 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
           id="research"
           no="02"
           label="Research"
-          mine
           title={<>Looking before <A>redesigning</A></>}
           intro="I combined three methods to see where the TV context broke the experience."
         >
@@ -123,22 +135,22 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
             <div>
               <h3>Behavioral data</h3>
               <p>
-                Time to First Play, Continue Watching CTR, home exit rate and subscription conversion all pointed to{" "}
-                <b>navigation friction</b>.
+                I looked at how long it took to start a video, how often people used Continue Watching, how many left from
+                Home and how many subscribed. All of it showed that the app was <b>hard to navigate</b>.
               </p>
             </div>
             <div>
               <h3>In-context observation</h3>
               <p>
-                Watching people use the app in a living room showed what data couldn&apos;t: text unreadable from the
-                couch, and resume and subscription actions hard to find.
+                I watched people use the app in a living room. They <b>couldn&apos;t read the text</b> from the couch, and it was
+                hard for them to find where to resume a show or subscribe.
               </p>
             </div>
             <div>
               <h3>Gap analysis</h3>
               <p>
-                Against <b>TV design standards</b>, the sidebar wasn&apos;t remote-friendly, the hierarchy was too deep
-                and key paths took too many clicks.
+                I compared the app with <b>TV design standards</b>. The sidebar was hard to use with a remote, the menus were too
+                deep and common tasks took too many clicks.
               </p>
             </div>
           </div>
@@ -167,107 +179,84 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
 
         <Flow />
 
-        <Card id="home" no="03" label="Home" title={<>Less chrome, <A>bigger content</A></>}>
-          <Shot name="home" label="Home screen" hint>
-            <p>
-              The sidebar took space and made <b>remote focus</b> harder to follow.
-            </p>
-            <ul className="dots">
-              <li>
-                Sidebar replaced with a slim <b>top icon bar</b>.
-              </li>
-              <li>
-                <b>Larger cards</b> for recognition from a distance.
-              </li>
-              <li>
-                Fewer sliders for better <b>performance</b> on TV hardware.
-              </li>
-            </ul>
+        <Screens id="home" no="03">
+          <Shot name="home" label="Home" hint>
+            <li>
+              Sidebar replaced with a slim <b>top icon bar</b>.
+            </li>
+            <li>
+              <b>Larger cards</b> for recognition from a distance.
+            </li>
+            <li>
+              Fewer sliders for better <b>performance</b> on TV hardware.
+            </li>
           </Shot>
-        </Card>
+        </Screens>
 
         <Flow />
 
-        <Card id="playback" no="04" label="Getting to playback" title={<>Fewer clicks between the couch and <A>the show</A></>}>
+        <Screens id="playback" no="04">
           <Shot name="series" label="Series page">
-            <h3>One click to playback</h3>
-            <ul className="dots">
-              <li>
-                A direct <b>&quot;Watch S1 E1&quot;</b> button became the <b>primary CTA</b> on series pages.
-              </li>
-              <li>
-                Clear <b>visual hierarchy</b>: poster, details, then larger episode cards.
-              </li>
-            </ul>
+            <li>
+              A direct <b>&quot;Watch S1 E1&quot;</b> button became the <b>primary CTA</b> on series pages.
+            </li>
+            <li>
+              Clear <b>visual hierarchy</b>: poster, details, then larger episode cards.
+            </li>
           </Shot>
-          <Shot name="continue" label="Continue Watching page">
-            <h3>Making the return path obvious</h3>
-            <ul className="dots">
-              <li>
-                <b>Progress bars</b> and time left on each poster support <b>recognition over recall</b>.
-              </li>
-              <li>
-                Pagination removed: one continuous grid with <b>fewer clicks</b>.
-              </li>
-            </ul>
+          <Shot name="continue" label="Continue Watching">
+            <li>
+              <b>Progress bars</b> and time left on each poster support <b>recognition over recall</b>.
+            </li>
+            <li>
+              Pagination removed: one continuous grid with <b>fewer clicks</b>.
+            </li>
           </Shot>
-        </Card>
+        </Screens>
 
         <Flow />
 
-        <Card id="status" no="05" label="Account & access" title={<>Status you can&apos;t miss, login <A>without typing</A></>}>
-          <Shot name="profile" label="Profile page">
-            <h3>Subscription status on the profile</h3>
-            <ul className="dots">
-              <li>
-                A banner with <b>days remaining</b> and a <b>contextual &quot;Renew&quot; CTA</b> improves{" "}
-                <b>visibility of system status</b>.
-              </li>
-              <li>
-                Icons on menu items and a <b>QR code</b> for quick purchase on the phone.
-              </li>
-            </ul>
+        <Screens id="status" no="05">
+          <Shot name="profile" label="Profile">
+            <li>
+              A banner with <b>days remaining</b> and a <b>contextual &quot;Renew&quot; CTA</b> improves{" "}
+              <b>visibility of system status</b>.
+            </li>
+            <li>
+              Icons on menu items and a <b>QR code</b> for quick purchase on the phone.
+            </li>
           </Shot>
-          <Shot name="login" label="Login page">
-            <h3>Login moved to the phone</h3>
-            <ul className="dots">
-              <li>
-                A <b>QR code</b> and a short code replace typing with a remote.
-              </li>
-              <li>
-                One focused card, with phone-number login as a clear <b>secondary option</b>.
-              </li>
-            </ul>
+          <Shot name="login" label="Login">
+            <li>
+              A <b>QR code</b> and a short code replace typing with a remote.
+            </li>
+            <li>
+              One focused card, with phone-number login as a clear <b>secondary option</b>.
+            </li>
           </Shot>
-        </Card>
+        </Screens>
 
         <Flow />
 
-        <Card id="browse" no="06" label="Search & browse" title={<>Less to navigate with <A>a remote</A></>}>
-          <Shot name="search" label="Search page">
-            <h3>Search without the filters</h3>
-            <ul className="dots">
-              <li>
-                Five filter dropdowns removed: typing with a remote is already hard, so <b>interaction cost</b> came
-                first.
-              </li>
-              <li>
-                One search field and a clean <b>on-screen keyboard</b>.
-              </li>
-            </ul>
+        <Screens id="browse" no="06">
+          <Shot name="search" label="Search">
+            <li>
+              Five filter dropdowns removed: typing with a remote is already hard, so <b>interaction cost</b> came
+              first.
+            </li>
+            <li>
+              One search field and a clean <b>on-screen keyboard</b>.
+            </li>
           </Shot>
-          <Shot name="category" label="Category page">
-            <h3>Shallower categories</h3>
-            <ul className="dots">
-              <li>
-                A dense grid of small items became <b>large category tiles</b>, with genres below.
-              </li>
-              <li>
-                <b>Fewer, bigger targets</b> make remote navigation faster.
-              </li>
-            </ul>
+          <Shot name="category" label="Categories">
+            <li>
+              A dense grid of small items became <b>large category tiles</b>, with genres below.
+            </li>
+            <li>
+              <b>Fewer, bigger targets</b> make remote navigation faster.
+            </li>
           </Shot>
-        </Card>
+        </Screens>
 
         <Flow />
 
@@ -442,9 +431,7 @@ export function FilmnetTvContent({ onClose }: { onClose: () => void }) {
               </div>
             </li>
           </ol>
-          <p className="nda">Exact figures are under NDA; numbers are rounded.</p>
           <div className="end">
-            <span className="small">Filmnet TV v2.0 · 2025</span>
             <button type="button" className="pill glass" onClick={onClose}>
               Close case study
             </button>

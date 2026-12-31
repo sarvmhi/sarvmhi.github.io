@@ -100,6 +100,10 @@
 
 /* before / after compare */
 .cs .cmp-block + .cmp-block { margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--cs-line); }
+/* TV screens: name on the left, points at the top right */
+.cs .cmp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 28px; align-items: start; margin-bottom: 20px; }
+.cs .cmp-top .label { font-family: inherit; line-height: 27px; }
+@media (max-width: 760px) { .cs .cmp-top { grid-template-columns: 1fr; gap: 10px; } }
 .cs .cmp-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; align-items: start; margin-bottom: 12px; }
 .cs .cmp-text h3 { font-family: var(--cs-display); font-size: 20px; font-weight: 600; }
 @media (max-width: 760px) { .cs .cmp-text { grid-template-columns: 1fr; gap: 10px; } }
