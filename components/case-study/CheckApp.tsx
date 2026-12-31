@@ -2,7 +2,7 @@ import { asset } from "@/lib/asset";
 import { A, Card, Flow } from "./parts";
 
 /*
- * CheckApp: an AI wellness companion for iOS. The pictures are cut from Sarvin's own case study page.
+ * CheckApp: an AI wellness companion for iOS. The pictures are cut from the case study page. Team of three designers; Sarvin worked on the UI.
  */
 const IMG = "/assets/projects/checkapp";
 
@@ -53,15 +53,15 @@ export function CheckAppContent() {
         <dl className="meta">
           <div>
             <dt>Role</dt>
-            <dd>Product Designer, from user flows and wireframes to the final UI</dd>
+            <dd>Product Designer, UI design (1 of 3)</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>3 product designers</dd>
           </div>
           <div>
             <dt>Scope</dt>
-            <dd>62 screens, 9 core user flows</dd>
-          </div>
-          <div>
-            <dt>Year</dt>
-            <dd>2026</dd>
+            <dd>62 screens, 9 core user flows, 2026</dd>
           </div>
         </dl>
         <figure className="hero ca-hero">

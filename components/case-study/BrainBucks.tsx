@@ -2,16 +2,19 @@ import { asset } from "@/lib/asset";
 import { A, Card, Flow } from "./parts";
 
 /*
- * Brain Bucks: a freelance mobile quiz game where people connect and play together.
- * Screens are Sarvin's own designs; the pieces are cut clean from her presentation shots.
+ * Brain Bucks: a Telegram mini app quiz game, made by a team of three designers. Sarvin worked on the UI.
+ * The pieces are cut clean from the presentation shots.
  */
 const IMG = "/assets/projects/brain-bucks";
 
 export const BRAIN_BUCKS_SECTIONS = [
   { id: "start", label: "Intro" },
-  { id: "play", label: "01 Play" },
-  { id: "compete", label: "02 Compete" },
-  { id: "connect", label: "03 Connect" },
+  { id: "problem", label: "01 Problem" },
+  { id: "process", label: "02 Process" },
+  { id: "play", label: "03 Play" },
+  { id: "compete", label: "04 Compete" },
+  { id: "connect", label: "05 Connect" },
+  { id: "language", label: "06 Visual language" },
 ];
 
 function Img({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
@@ -25,46 +28,84 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
     <div className="flow-wrap wrap">
       <section className="card" id="cs-start">
         <div className="tagline">
-          <span>Brain Bucks</span>
-          <span>Mobile game</span>
-          <span>Freelance</span>
+          <span>Quiz game</span>
+          <span>Telegram mini app</span>
         </div>
         <h1 style={{ marginTop: 18 }}>
           A quiz game you play <A>with other people</A>
         </h1>
         <div className="copy">
           <p>
-            Brain Bucks is an online group game where players connect, challenge each other and play quiz rounds in
-            real time.
+            Brain Bucks is a Telegram mini app where players duel in real time, answer trivia across many topics and win
+            prizes, streaks and achievements. It mixes a quick quiz with Web3 rewards, for a client in Dubai.
           </p>
-          <p>I designed the whole app: the duels, the challenges and the social layer around them.</p>
         </div>
         <dl className="meta">
           <div>
-            <dt>My role</dt>
-            <dd>Product designer · freelance</dd>
+            <dt>Role</dt>
+            <dd>Product Designer, UI design (1 of 3)</dd>
           </div>
           <div>
-            <dt>Platform</dt>
-            <dd>Mobile app</dd>
+            <dt>Team</dt>
+            <dd>3 product designers</dd>
           </div>
           <div>
-            <dt>Focus</dt>
-            <dd>Real-time duels · challenges · friends</dd>
+            <dt>Timeline</dt>
+            <dd>4 weeks, 2025</dd>
           </div>
         </dl>
         <figure className="hero ios-hero">
-          <Img src="cover" alt="Three Brain Bucks screens: profile, a quiz question and the explore feed" w={1600} h={1200} />
+          <Img src="cover-five" alt="Five Brain Bucks screens: challenges, a quiz question, home, a duel and the win screen" w={1600} h={1200} />
         </figure>
       </section>
 
       <Flow />
 
       <Card
-        id="play"
+        id="problem"
         no="01"
+        label="The problem"
+        title={<>Standing out in a <A>crowded market</A></>}
+        intro="The client wanted a quiz inside Telegram that could attract players and keep them, while the game itself stayed simple."
+      >
+        <div className="qs">
+          {[
+            ["Competitive", "Real-time duels against another player"],
+            ["Social", "Friends, requests and a feed around the game"],
+            ["Rewarding", "Prizes, levels and streaks that build up"],
+          ].map(([k, v]) => (
+            <div className="q" key={k}>
+              <span className="label">{k}</span>
+              <h3>{v}</h3>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Flow />
+
+      <Card id="process" no="02" label="Process" title={<>From brief to handoff <A>in four weeks</A></>}>
+        <div className="steps">
+          {[
+            ["Week 1", "Briefing with the client"],
+            ["Week 2", "Product research and prototyping"],
+            ["Week 3", "UX and UI design"],
+            ["Week 4", "Handoff"],
+          ].map(([k, v]) => (
+            <div className="st" key={k}>
+              <span className="s">{k}</span>
+              <span>{v}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="play"
+        no="03"
         label="Play"
-        mine
         title={<>Head-to-head, <A>in real time</A></>}
         intro="Players enter a duel, answer timed questions and use lifelines to outscore their opponent."
       >
@@ -79,11 +120,10 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
 
       <Card
         id="compete"
-        no="02"
+        no="04"
         label="Compete"
-        mine
         title={<>Reasons to <A>come back</A></>}
-        intro="Seasonal challenges, topics, achievements and daily streaks give every game a bigger goal."
+        intro="Seasonal challenges and topics keep the game fresh. Levels, daily streaks and rewards to claim make progress visible."
       >
         <div className="bb-row">
           <Img src="profile" alt="The player profile with level, wins and losses" w={440} h={870} />
@@ -99,15 +139,43 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
 
       <Card
         id="connect"
-        no="03"
+        no="05"
         label="Connect"
-        mine
         title={<>A light <A>social layer</A></>}
         intro="An explore feed, friend lists and friend requests help players find each other and stay in the community."
       >
         <div className="bb-row duo">
           <Img src="explore" alt="The explore feed with posts from the Brain Bucks team" w={625} h={900} />
         </div>
+      </Card>
+
+      <Flow />
+
+      <Card
+        id="language"
+        no="06"
+        label="Visual language"
+        title={<>Dark, vivid and <A>made to reward</A></>}
+        intro="Deep surfaces let purple actions and gold rewards stand out. Nunito keeps the type round and friendly, from 32px headlines to 12px captions."
+      >
+        <ul className="ca-colors bb-colors" aria-label="Colors">
+          {[
+            ["Background", "#0B0A0F"],
+            ["Surface", "#1A1422"],
+            ["Elevated", "#2A1B3D"],
+            ["Primary Purple", "#7B3FF2"],
+            ["Accent Purple", "#A56BFF"],
+            ["Reward Gold", "#FFC533"],
+            ["Success", "#2ECC71"],
+            ["Error", "#FF4D4F"],
+            ["Text Light", "#F2EEFF"],
+          ].map(([name, color]) => (
+            <li key={name}>
+              <i style={{ background: color }} />
+              {name}
+            </li>
+          ))}
+        </ul>
       </Card>
     </div>
   );

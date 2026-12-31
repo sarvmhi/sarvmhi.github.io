@@ -20,9 +20,8 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
     <div className="flow-wrap wrap">
       <section className="card" id="cs-start">
         <div className="tagline">
-          <span>Filio</span>
+          <span>Construction</span>
           <span>Web platform</span>
-          <span>Freelance</span>
         </div>
         <h1 style={{ marginTop: 18 }}>
           Every site photo in <A>one place</A>
@@ -32,16 +31,15 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
             Filio is a project management platform for construction teams. It lets them view, organize, tag and map
             site photos and documents, so everyone sees the same picture of a project.
           </p>
-          <p>I designed the product, from the media library to the reports.</p>
         </div>
         <dl className="meta">
           <div>
-            <dt>My role</dt>
-            <dd>Product designer · freelance</dd>
+            <dt>Role</dt>
+            <dd>Product Designer, UI design (1 of 3)</dd>
           </div>
           <div>
-            <dt>Platform</dt>
-            <dd>Web platform</dd>
+            <dt>Team</dt>
+            <dd>3 product designers</dd>
           </div>
           <div>
             <dt>Focus</dt>
@@ -65,7 +63,6 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
         id="media"
         no="01"
         label="Media"
-        mine
         title={<>Photos on a list and <A>on a map</A></>}
         intro="Each photo carries its tags, an AI caption and where it was taken, next to a map and a project timeline."
       >
@@ -81,7 +78,6 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
         id="reports"
         no="02"
         label="Reports"
-        mine
         title={<>Branded reports, <A>built by drag</A></>}
         intro="Teams create project reports with custom cover pages, media summaries and maps, ready to export."
       >
