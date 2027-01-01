@@ -383,7 +383,7 @@ export function FilmnetTvContent() {
             <p>
               Session replays showed that the round <b>on-screen D-pad</b> at the bottom of the screen was being
               confused with the <b>Back button</b> and the <b>carousel swipe arrows</b>. Users pressed it expecting to
-              go back or scroll a row, which pushed up <b>rage clicks</b>.
+              go back or scroll a row, which pushed up <b>dead clicks</b>.
             </p>
             <p>We decided to remove it, but the internet outages hit before we could ship the change.</p>
             <span className="open">Planned, not shipped</span>
