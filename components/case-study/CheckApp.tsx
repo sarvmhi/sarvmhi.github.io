@@ -62,7 +62,7 @@ export function CheckAppContent() {
           </div>
           <div>
             <dt>Made for</dt>
-            <dd>An Iranian business in the UK</dd>
+            <dd>An Iranian business in the UK. Completed in Tehran</dd>
           </div>
           <div>
             <dt>My contribution</dt>

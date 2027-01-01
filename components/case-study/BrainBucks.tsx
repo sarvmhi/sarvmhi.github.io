@@ -52,7 +52,7 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
           </div>
           <div>
             <dt>Made for</dt>
-            <dd>Team portfolio project: a concept for a Telegram mini app</dd>
+            <dd>Self-initiated team project for our own portfolios. Completed in Tehran</dd>
           </div>
           <div>
             <dt>My contribution</dt>

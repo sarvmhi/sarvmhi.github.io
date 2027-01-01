@@ -26,6 +26,7 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
         <div className="tagline">
           <span>Construction</span>
           <span>Web and mobile platform</span>
+          <span className="ship">Shipped</span>
         </div>
         <h1 style={{ marginTop: 18 }}>
           Every site photo in <A>one place</A>
@@ -47,7 +48,7 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
           </div>
           <div>
             <dt>Made for</dt>
-            <dd>Freelance, for an Iranian business in Turkey</dd>
+            <dd>Freelance, for an Iranian business in Turkey. Completed in Tehran, shipped</dd>
           </div>
           <div>
             <dt>My contribution</dt>

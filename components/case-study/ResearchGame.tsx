@@ -255,7 +255,7 @@ export function ResearchGameContent() {
           </div>
           <div>
             <dt>Team</dt>
-            <dd>6 researchers: Shahid Beheshti University, University of Leicester, Drexel University</dd>
+            <dd>6 researchers. Made at Shahid Beheshti University, Tehran, with University of Leicester and Drexel University</dd>
           </div>
           <div>
             <dt>AI use</dt>
