@@ -66,16 +66,28 @@ export function FilmnetTvContent() {
           </div>
           <dl className="meta">
             <div>
-              <dt>Role</dt>
-              <dd>Product Designer, UX lead (1 of 2)</dd>
+              <dt>Purpose</dt>
+              <dd>Make streaming usable with a remote, from 2–3 metres away</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>Oct – Nov 2025, 2 months</dd>
+            </div>
+            <div>
+              <dt>Made for</dt>
+              <dd>Filmnet, one of the largest VOD streaming platforms in Iran, based in Tehran. Shipped</dd>
+            </div>
+            <div>
+              <dt>My contribution</dt>
+              <dd>UX lead, one of two designers: research, post-launch analysis and the design system for TV. The other designer led UI</dd>
             </div>
             <div>
               <dt>Team</dt>
               <dd>2 product designers, 6 developers and the CTO</dd>
             </div>
             <div>
-              <dt>Timeline</dt>
-              <dd>2 months</dd>
+              <dt>AI use</dt>
+              <dd>Designed without AI help</dd>
             </div>
           </dl>
           <figure className="hero tv-frame">

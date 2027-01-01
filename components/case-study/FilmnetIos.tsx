@@ -71,16 +71,28 @@ export function FilmnetIosContent() {
         </div>
         <dl className="meta">
           <div>
-            <dt>Role</dt>
-            <dd>Product Designer, designed every screen end to end</dd>
+            <dt>Purpose</dt>
+            <dd>Make Filmnet feel made for iPhone without losing its identity</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>Dec 2025 – Jan 2026, 2 months</dd>
+          </div>
+          <div>
+            <dt>Made for</dt>
+            <dd>Filmnet, one of the largest VOD streaming platforms in Iran, based in Tehran. Shipped on the App Store</dd>
+          </div>
+          <div>
+            <dt>My contribution</dt>
+            <dd>Sole designer: every screen, user flows, search and filter architecture</dd>
           </div>
           <div>
             <dt>Team</dt>
             <dd>1 product designer, 6 developers and the CTO</dd>
           </div>
           <div>
-            <dt>Timeline</dt>
-            <dd>1 month</dd>
+            <dt>AI use</dt>
+            <dd>Designed without AI help</dd>
           </div>
         </dl>
         <figure className="hero ios-hero">
@@ -408,9 +420,9 @@ export function FilmnetIosContent() {
           </div>
           <div className="stat">
             <div className="n">
-              1<i> month</i>
+              2<i> months</i>
             </div>
-            <div className="l">From first screen to handoff</div>
+            <div className="l">December 2025 to January 2026</div>
           </div>
         </div>
         <ol className="bts">

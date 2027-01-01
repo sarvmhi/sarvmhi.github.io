@@ -39,6 +39,7 @@ export function CheckAppContent() {
         <div className="tagline">
           <span>AI health app</span>
           <span>iOS application</span>
+          <span className="open">Not shipped yet</span>
         </div>
         <h1 style={{ marginTop: 18 }}>
           A daily health check-in that feels like <A>talking to a friend</A>
@@ -52,16 +53,28 @@ export function CheckAppContent() {
         </div>
         <dl className="meta">
           <div>
-            <dt>Role</dt>
-            <dd>Product Designer, UI design (1 of 3)</dd>
+            <dt>Purpose</dt>
+            <dd>Turn a daily health check into a small ritual people look forward to</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>Summer 2026, 3 months</dd>
+          </div>
+          <div>
+            <dt>Made for</dt>
+            <dd>An Iranian business in the UK</dd>
+          </div>
+          <div>
+            <dt>My contribution</dt>
+            <dd>UI design, one of three product designers. 62 screens, 9 core flows</dd>
           </div>
           <div>
             <dt>Team</dt>
             <dd>3 product designers</dd>
           </div>
           <div>
-            <dt>Scope</dt>
-            <dd>62 screens, 9 core user flows, 2026</dd>
+            <dt>AI use</dt>
+            <dd>With AI help, mainly for the UI</dd>
           </div>
         </dl>
         <figure className="hero ca-hero">

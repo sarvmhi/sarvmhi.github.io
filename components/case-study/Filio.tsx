@@ -38,16 +38,28 @@ export function FilioContent({ onClose }: { onClose: () => void }) {
         </div>
         <dl className="meta">
           <div>
-            <dt>Role</dt>
-            <dd>Product Designer, UI design (1 of 3)</dd>
+            <dt>Purpose</dt>
+            <dd>Give everyone on a construction project the same picture of the site</dd>
           </div>
           <div>
-            <dt>Team</dt>
-            <dd>3 product designers</dd>
+            <dt>Year</dt>
+            <dd>Jan – Feb 2024, 2 months for my part</dd>
           </div>
           <div>
-            <dt>Scope</dt>
-            <dd>Over 1 year, 1,000+ screens for web, desktop, iOS and Android</dd>
+            <dt>Made for</dt>
+            <dd>Freelance, for an Iranian business in Turkey</dd>
+          </div>
+          <div>
+            <dt>My contribution</dt>
+            <dd>UI design, one of three product designers</dd>
+          </div>
+          <div>
+            <dt>Whole project</dt>
+            <dd>Over a year, 1,000+ screens for web, desktop, iOS and Android</dd>
+          </div>
+          <div>
+            <dt>AI use</dt>
+            <dd>With AI help, mainly for the UI</dd>
           </div>
         </dl>
         <figure className="hero ios-hero">

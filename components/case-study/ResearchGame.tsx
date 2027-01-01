@@ -238,16 +238,28 @@ export function ResearchGameContent() {
         </div>
         <dl className="meta">
           <div>
-            <dt>My role</dt>
-            <dd>Co-author · visualization and game development (Unity)</dd>
+            <dt>Purpose</dt>
+            <dd>Explore whether a narrative game can support problem-solving, and what makes it work</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>Jan – May 2023. Published online Dec 2025, in print 2026</dd>
+          </div>
+          <div>
+            <dt>Shown in</dt>
+            <dd>Entertainment Computing 56, Elsevier, peer-reviewed</dd>
+          </div>
+          <div>
+            <dt>My contribution</dt>
+            <dd>Co-author: visualization and game development in Unity</dd>
           </div>
           <div>
             <dt>Team</dt>
             <dd>6 researchers: Shahid Beheshti University, University of Leicester, Drexel University</dd>
           </div>
           <div>
-            <dt>Published</dt>
-            <dd>Entertainment Computing 56 (2026), online Dec 2025</dd>
+            <dt>AI use</dt>
+            <dd>Designed without AI help</dd>
           </div>
         </dl>
         <figure className="hero rg-hero">

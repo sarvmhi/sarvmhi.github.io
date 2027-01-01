@@ -30,6 +30,7 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
         <div className="tagline">
           <span>Quiz game</span>
           <span>Telegram mini app</span>
+          <span className="open">Concept, not shipped</span>
         </div>
         <h1 style={{ marginTop: 18 }}>
           A quiz game you play <A>with other people</A>
@@ -37,21 +38,33 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
         <div className="copy">
           <p>
             Brain Bucks is a Telegram mini app where players duel in real time, answer trivia across many topics and win
-            prizes, streaks and achievements. It mixes a quick quiz with Web3 rewards, for a client in Dubai.
+            prizes, streaks and achievements. It mixes a quick quiz with Web3 rewards.
           </p>
         </div>
         <dl className="meta">
           <div>
-            <dt>Role</dt>
-            <dd>Product Designer, UI design (1 of 3)</dd>
+            <dt>Purpose</dt>
+            <dd>Turn a quick quiz into a social, competitive game that people come back to</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>April – June 2025, 2 months</dd>
+          </div>
+          <div>
+            <dt>Made for</dt>
+            <dd>Team portfolio project: a concept for a Telegram mini app</dd>
+          </div>
+          <div>
+            <dt>My contribution</dt>
+            <dd>UI design, one of three product designers</dd>
           </div>
           <div>
             <dt>Team</dt>
             <dd>3 product designers</dd>
           </div>
           <div>
-            <dt>Timeline</dt>
-            <dd>4 weeks, 2025</dd>
+            <dt>AI use</dt>
+            <dd>Designed without AI help</dd>
           </div>
         </dl>
         <figure className="hero ios-hero">
@@ -66,7 +79,7 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
         no="01"
         label="The problem"
         title={<>Standing out in a <A>crowded market</A></>}
-        intro="The client wanted a quiz inside Telegram that could attract players and keep them, while the game itself stayed simple."
+        intro="The challenge: a quiz inside Telegram that can attract and keep players in a crowded market, while the game itself stays simple."
       >
         <div className="qs">
           {[
@@ -84,13 +97,13 @@ export function BrainBucksContent({ onClose }: { onClose: () => void }) {
 
       <Flow />
 
-      <Card id="process" no="02" label="Process" title={<>From brief to handoff <A>in four weeks</A></>}>
+      <Card id="process" no="02" label="Process" title={<>From research to UI <A>in two months</A></>}>
         <div className="steps">
           {[
-            ["Week 1", "Briefing with the client"],
-            ["Week 2", "Product research and prototyping"],
-            ["Week 3", "UX and UI design"],
-            ["Week 4", "Handoff"],
+            ["Step 1", "Product research"],
+            ["Step 2", "Prototyping"],
+            ["Step 3", "UX design"],
+            ["Step 4", "UI design"],
           ].map(([k, v]) => (
             <div className="st" key={k}>
               <span className="s">{k}</span>
