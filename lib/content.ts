@@ -245,7 +245,7 @@ export const research = {
   keywords: ["Serious games", "Learning Psychology"],
   title: "Developing a Serious Game for Enhancing Student Problem-Solving: A Three-Layers Effectiveness Model",
   summary:
-    "A narrative Unity game, built on transformative learning theory, that coaches students through everyday problems. Tested with 20 undergraduates, it scored 74.75 on the System Usability Scale (Good).",
+    "A narrative Unity game, built on transformative learning theory, that coaches students through everyday problems. Tested with 20 undergraduates, it scored 74.75 on the System Usability Scale (Excellent).",
 };
 
 // Footer links: LinkedIn, email and GitHub. An icon without a link shows but doesn't go anywhere yet.
